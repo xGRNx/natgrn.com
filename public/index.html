@@ -1,90 +1,89 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-title-en="Nat · xGRNx" data-title-th="Nat · xGRNx">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nat Green · xGRNx</title>
-  <meta name="description" content="Nat Green (xGRNx) — audit, security and tinkering. A few side projects, built for fun and for real use.">
-  <meta name="theme-color" content="#0b0f0d">
-  <meta property="og:title" content="Nat Green · xGRNx">
-  <meta property="og:description" content="Audit · Security · Tinkering">
-  <meta property="og:url" content="https://natgrn.com/">
-  <meta property="og:type" content="website">
-  <link rel="canonical" href="https://natgrn.com/">
+  <title>Nat · xGRNx</title>
+  <meta name="description" content="Nat (xGRNx) — GRC &amp; ISMS practitioner. Audit · Security · Tinkering.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
+  <script src="/theme.js"></script>
   <script src="/main.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="th">ข้ามไปที่เนื้อหา</span></a>
 
-  <header class="topbar">
-    <a class="mark" href="/" aria-label="natgrn.com home"><span class="mark-dot" aria-hidden="true"></span>natgrn</a>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-lang="th" aria-pressed="false">TH</button>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">Nat <span>· xGRNx</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="/" aria-current="page"><span lang="en">Home</span><span lang="th">หน้าแรก</span></a>
+        <a href="/projects/"><span lang="en">Projects</span><span lang="th">โปรเจกต์</span></a>
+        <div class="toggles">
+          <button type="button" class="toggle" id="lang-toggle" aria-label="เปลี่ยนเป็นภาษาไทย">TH</button>
+          <button type="button" class="toggle" id="theme-toggle" aria-label="Toggle theme"><span class="theme-icon" aria-hidden="true"></span></button>
+        </div>
+      </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="name">
-      <p class="handle"><span class="prompt" aria-hidden="true">~/</span>xGRNx</p>
-      <h1 id="name">Nat Green</h1>
-      <p class="tagline">Audit <span aria-hidden="true">·</span> Security <span aria-hidden="true">·</span> Tinkering</p>
-    </section>
+    <div class="wrap">
 
-    <section class="block" aria-labelledby="about-h">
-      <h2 id="about-h" data-i18n="about.h">About</h2>
-      <p data-i18n="about.p1">I work where governance meets technology — checking how things are controlled, and why. My path has crossed HR, communications, IT and audit, so I tend to look at systems from more than one side.</p>
-      <p data-i18n="about.p2">Outside of that, I build small tools that solve problems I actually run into. Most of them live on GitHub.</p>
-    </section>
+      <div class="doc-head">
+        <h1>Nat <span class="handle">· xGRNx</span></h1>
+        <p class="role">GRC &amp; ISMS practitioner</p>
+        <p class="subline">Audit · Security · Tinkering</p>
+      </div>
 
-    <section class="block" aria-labelledby="projects-h">
-      <h2 id="projects-h" data-i18n="projects.h">Projects</h2>
-      <ul class="projects">
-        <li>
-          <a class="card" href="https://github.com/xGRNx/cloud-status-watch" rel="noopener">
-            <div class="card-head">
-              <h3>cloud-status-watch</h3>
-              <span class="arrow" aria-hidden="true">↗</span>
-            </div>
-            <p data-i18n="p.csw">Watches Microsoft, AWS and Claude service status, and sends a Discord alert when something breaks — so I hear about outages early.</p>
-            <ul class="tags" aria-label="Tags"><li>Python</li><li>GitHub Actions</li><li>Discord</li></ul>
-          </a>
-        </li>
-        <li>
-          <a class="card" href="https://github.com/xGRNx/sec-itaudit-form-2026" rel="noopener">
-            <div class="card-head">
-              <h3>sec-itaudit-form-2026</h3>
-              <span class="arrow" aria-hidden="true">↗</span>
-            </div>
-            <p data-i18n="p.form">A browser-based form for filling the Thai SEC IT Audit report template, then exporting it back to Excel and PDF. Nothing is stored on a server.</p>
-            <ul class="tags" aria-label="Tags"><li>JavaScript</li><li>Excel</li><li>Client-side</li></ul>
-          </a>
-        </li>
-        <li>
-          <a class="card" href="https://github.com/xGRNx/y70-nexus-ticker" rel="noopener">
-            <div class="card-head">
-              <h3>y70-nexus-ticker</h3>
-              <span class="arrow" aria-hidden="true">↗</span>
-            </div>
-            <p data-i18n="p.ticker">A crypto and FX ticker for the touch screen on a HYTE Y70 case, running as a Nexus web-view widget.</p>
-            <ul class="tags" aria-label="Tags"><li>HTML</li><li>JavaScript</li><li>Widget</li></ul>
-          </a>
-        </li>
-      </ul>
-    </section>
+      <section aria-labelledby="about-h">
+        <h2 id="about-h"><span class="num">01</span><span lang="en">About</span><span lang="th">เกี่ยวกับ</span></h2>
+        <p lang="en">I work where governance meets technology — mostly on how systems are controlled, evidenced and audited. My path has run through HR, corporate communications, IT, ISO management systems and internal audit.</p>
+        <p lang="th">ผมทำงานตรงจุดที่ governance กับเทคโนโลยีมาบรรจบกัน สนใจเป็นหลักว่าระบบถูกควบคุม มีหลักฐานรองรับ และถูกตรวจสอบอย่างไร เส้นทางที่ผ่านมามีทั้ง HR, corporate communications, IT, ISO management system และ internal audit</p>
+        <p lang="en">On the side, I build small tools for problems I run into, and publish most of them on GitHub.</p>
+        <p lang="th">นอกเวลางาน ผมชอบสร้างเครื่องมือเล็ก ๆ ไว้แก้ปัญหาที่เจอเอง และเผยแพร่ส่วนใหญ่ไว้บน GitHub</p>
+      </section>
 
-    <section class="block" aria-labelledby="links-h">
-      <h2 id="links-h" data-i18n="links.h">Links</h2>
-      <ul class="links">
-        <li><a href="https://github.com/xGRNx" rel="me noopener"><span class="link-label">GitHub</span><span class="link-value">github.com/xGRNx</span></a></li>
-      </ul>
-    </section>
+      <section aria-labelledby="projects-h">
+        <h2 id="projects-h"><span class="num">02</span><span lang="en">Featured projects</span><span lang="th">โปรเจกต์หลัก</span></h2>
+        <ul class="cards">
+          <li class="card">
+            <div class="card-head">
+              <h3><a href="/projects/sec-itaudit-form/">sec-itaudit-form</a></h3>
+              <span class="badge badge-active">Active</span>
+            </div>
+            <p lang="en">A browser-based helper for filling in the SEC Thailand IT Audit report form and exporting it to Excel, with a PDF summary. Nothing leaves your browser.</p>
+            <p lang="th">ตัวช่วยกรอกแบบรายงานผล IT Audit ของ ก.ล.ต. ผ่าน browser แล้ว export กลับเป็น Excel พร้อมรายงานสรุป PDF ข้อมูลไม่ออกจาก browser ของคุณ</p>
+            <p class="meta">v2.3.1 · JavaScript · MIT</p>
+          </li>
+          <li class="card">
+            <div class="card-head">
+              <h3><a href="/projects/cloud-status-watch/">cloud-status-watch</a></h3>
+              <span class="badge badge-active">Active</span>
+            </div>
+            <p lang="en">Watches public status feeds for Microsoft, AWS and Claude, and posts Discord alerts when incidents open, change or resolve.</p>
+            <p lang="th">เฝ้าดูหน้า status สาธารณะของ Microsoft, AWS และ Claude แล้วแจ้งเตือนเข้า Discord เมื่อมีเหตุการณ์ใหม่ สถานะเปลี่ยน หรือเหตุการณ์ปิดแล้ว</p>
+            <p class="meta">v0.3.3 · Python · GitHub Actions · MIT</p>
+          </li>
+        </ul>
+        <p class="more"><a href="/projects/"><span lang="en">All projects →</span><span lang="th">โปรเจกต์ทั้งหมด →</span></a></p>
+      </section>
+
+      <section aria-labelledby="links-h">
+        <h2 id="links-h"><span class="num">03</span><span lang="en">Links</span><span lang="th">ลิงก์</span></h2>
+        <ul>
+          <li><a href="https://github.com/xGRNx" rel="me noopener">github.com/xGRNx</a></li>
+        </ul>
+      </section>
+
+    </div>
   </main>
 
-  <footer class="footer">
-    <p>© 2026 Nat Green</p>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Nat · xGRNx</span>
+      <span>Rev 2.0</span>
+    </div>
   </footer>
 </body>
 </html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-title-en="sec-itaudit-form · Nat · xGRNx" data-title-th="sec-itaudit-form · Nat · xGRNx">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sec-itaudit-form · Nat · xGRNx</title>
+  <meta name="description" content="sec-itaudit-form — a browser-based helper for the SEC Thailand IT Audit report form (2569 / 2026). Not official SEC software.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/theme.js"></script>
+  <script src="/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="th">ข้ามไปที่เนื้อหา</span></a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">Nat <span>· xGRNx</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="/"><span lang="en">Home</span><span lang="th">หน้าแรก</span></a>
+        <a href="/projects/" aria-current="page"><span lang="en">Projects</span><span lang="th">โปรเจกต์</span></a>
+        <div class="toggles">
+          <button type="button" class="toggle" id="lang-toggle" aria-label="เปลี่ยนเป็นภาษาไทย">TH</button>
+          <button type="button" class="toggle" id="theme-toggle" aria-label="Toggle theme"><span class="theme-icon" aria-hidden="true"></span></button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+
+      <p class="back"><a href="/projects/"><span lang="en">← All projects</span><span lang="th">← โปรเจกต์ทั้งหมด</span></a></p>
+
+      <div class="doc-head">
+        <p class="eyebrow"><span lang="en">Project</span><span lang="th">โปรเจกต์</span></p>
+        <h1>sec-itaudit-form</h1>
+        <p class="lede" lang="en">Helper for the SEC Thailand IT Audit report form, 2569 (2026) cycle.</p>
+        <p class="lede" lang="th">ตัวช่วยกรอกแบบรายงานผล IT Audit ของ ก.ล.ต. รอบปี 2569</p>
+      </div>
+
+      <div class="note" role="note">
+        <p lang="en"><strong>Disclaimer</strong><br>This is a personal project. It is not official SEC software and is not affiliated with or endorsed by the SEC Thailand. Always open the exported file and check it against the official form before you submit.</p>
+        <p lang="th"><strong>ข้อจำกัดความรับผิดชอบ</strong><br>เครื่องมือนี้เป็นโปรเจกต์ส่วนตัว ไม่ใช่ซอฟต์แวร์ทางการของ ก.ล.ต. และไม่มีความเกี่ยวข้องหรือได้รับการรับรองจาก ก.ล.ต. ผู้ใช้ต้องเปิดไฟล์ที่ export ออกมาตรวจกับแบบฟอร์มทางการทุกครั้งก่อนส่ง</p>
+      </div>
+
+      <table class="infobox">
+        <caption><span lang="en">Key facts</span><span lang="th">ข้อมูลสำคัญ</span></caption>
+        <tbody>
+          <tr>
+            <th scope="row">Status</th>
+            <td><span class="badge badge-active">Active</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Version</th>
+            <td>v2.3.1 · <time datetime="2026-11-07"><span lang="en">7 Nov 2026</span><span lang="th">7 พ.ย. 2569</span></time></td>
+          </tr>
+          <tr>
+            <th scope="row">Repo</th>
+            <td><a href="https://github.com/xGRNx/sec-itaudit-form-2026" rel="noopener">xGRNx/sec-itaudit-form-2026</a></td>
+          </tr>
+          <tr>
+            <th scope="row">License</th>
+            <td>
+              <span lang="en">MIT (code only — the SEC form file <code>11155p.xlsx</code> is not covered)</span>
+              <span lang="th">MIT (เฉพาะโค้ด — ไม่ครอบคลุมไฟล์แบบฟอร์ม <code>11155p.xlsx</code> ของ ก.ล.ต.)</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Stack</th>
+            <td>
+              <span lang="en">HTML · JavaScript · JSZip — runs entirely in the browser, no server</span>
+              <span lang="th">HTML · JavaScript · JSZip — ทำงานใน browser ทั้งหมด ไม่มี server</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Last updated</th>
+            <td><time datetime="2026-11-07"><span lang="en">7 Nov 2026</span><span lang="th">7 พ.ย. 2569</span></time></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <section aria-labelledby="overview-h">
+        <h2 id="overview-h"><span class="num">01</span><span lang="en">Overview</span><span lang="th">ภาพรวม</span></h2>
+        <p lang="en">The SEC Thailand publishes its IT Audit report as an Excel form. This tool lets you fill that form through a web page, then export it back to Excel in the original layout, along with a PDF summary.</p>
+        <p lang="th">ก.ล.ต. เผยแพร่แบบรายงานผล IT Audit เป็นไฟล์ Excel เครื่องมือนี้ช่วยให้กรอกแบบฟอร์มนั้นผ่านหน้าเว็บ แล้ว export กลับเป็น Excel ตามรูปแบบเดิม พร้อมรายงานสรุปเป็น PDF</p>
+        <p lang="en">Everything happens in your browser. Nothing is uploaded or stored on a server — you save your own progress as a file and pick it up later.</p>
+        <p lang="th">ทุกขั้นตอนทำงานใน browser ของคุณ ไม่มีข้อมูลถูกอัปโหลดหรือเก็บไว้บน server คุณบันทึกงานที่ทำค้างเป็นไฟล์ของตัวเองแล้วกลับมาทำต่อได้</p>
+      </section>
+
+      <section aria-labelledby="features-h">
+        <h2 id="features-h"><span class="num">02</span><span lang="en">Features</span><span lang="th">ความสามารถ</span></h2>
+        <ul lang="en">
+          <li>Three ways to start: the blank form bundled with the app, an existing <code>.xlsx</code>, or a saved JSON file</li>
+          <li>Finding side panel</li>
+          <li>Highlights controls that have not been assessed yet</li>
+          <li>Export back to Excel in the original form layout</li>
+          <li>PDF summary report</li>
+        </ul>
+        <ul lang="th">
+          <li>เริ่มงานได้ 3 แบบ: แบบฟอร์มเปล่าที่มากับแอป, ไฟล์ <code>.xlsx</code> ที่มีอยู่แล้ว หรือไฟล์ JSON ที่บันทึกไว้</li>
+          <li>แผง Finding ด้านข้าง</li>
+          <li>ไฮไลต์ control ที่ยังไม่ได้ประเมิน</li>
+          <li>export กลับเป็น Excel ตามรูปแบบแบบฟอร์มเดิม</li>
+          <li>รายงานสรุปเป็น PDF</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="update-h">
+        <h2 id="update-h"><span class="num">03</span><span lang="en">Latest update</span><span lang="th">อัปเดตล่าสุด</span></h2>
+        <div class="update">
+          <h3>v2.3.1 · <time datetime="2026-11-07"><span lang="en">7 Nov 2026</span><span lang="th">7 พ.ย. 2569</span></time></h3>
+          <ul lang="en">
+            <li>Added the MIT License and third-party notices</li>
+            <li>Added a reminder to check exported files against the official form before submitting</li>
+            <li>Documentation only — no change to how the app works</li>
+          </ul>
+          <ul lang="th">
+            <li>เพิ่ม MIT License และ third-party notices</li>
+            <li>เพิ่มคำเตือนให้ตรวจไฟล์ที่ export กับแบบฟอร์มทางการก่อนส่ง</li>
+            <li>แก้เฉพาะเอกสาร — ไม่มีการเปลี่ยนการทำงานของแอป</li>
+          </ul>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Nat · xGRNx</span>
+      <span>Rev 2.0</span>
+    </div>
+  </footer>
+</body>
+</html>

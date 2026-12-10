@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-title-en="cloud-status-watch · Nat · xGRNx" data-title-th="cloud-status-watch · Nat · xGRNx">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cloud-status-watch · Nat · xGRNx</title>
+  <meta name="description" content="cloud-status-watch — public cloud status feeds to Discord alerts. No API keys, runs on GitHub Actions.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/theme.js"></script>
+  <script src="/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="th">ข้ามไปที่เนื้อหา</span></a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">Nat <span>· xGRNx</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="/"><span lang="en">Home</span><span lang="th">หน้าแรก</span></a>
+        <a href="/projects/" aria-current="page"><span lang="en">Projects</span><span lang="th">โปรเจกต์</span></a>
+        <div class="toggles">
+          <button type="button" class="toggle" id="lang-toggle" aria-label="เปลี่ยนเป็นภาษาไทย">TH</button>
+          <button type="button" class="toggle" id="theme-toggle" aria-label="Toggle theme"><span class="theme-icon" aria-hidden="true"></span></button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+
+      <p class="back"><a href="/projects/"><span lang="en">← All projects</span><span lang="th">← โปรเจกต์ทั้งหมด</span></a></p>
+
+      <div class="doc-head">
+        <p class="eyebrow"><span lang="en">Project</span><span lang="th">โปรเจกต์</span></p>
+        <h1>cloud-status-watch</h1>
+        <p class="lede" lang="en">Public cloud status feeds → Discord alerts. No API keys, runs on GitHub Actions.</p>
+        <p class="lede" lang="th">หน้า status สาธารณะของผู้ให้บริการ cloud → แจ้งเตือนเข้า Discord ไม่ต้องใช้ API key ทำงานบน GitHub Actions</p>
+      </div>
+
+      <table class="infobox">
+        <caption><span lang="en">Key facts</span><span lang="th">ข้อมูลสำคัญ</span></caption>
+        <tbody>
+          <tr>
+            <th scope="row">Status</th>
+            <td><span class="badge badge-active">Active</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Version</th>
+            <td>v0.3.3 · <time datetime="2026-12-10"><span lang="en">10 Dec 2026</span><span lang="th">10 ธ.ค. 2569</span></time></td>
+          </tr>
+          <tr>
+            <th scope="row">Repo</th>
+            <td><a href="https://github.com/xGRNx/cloud-status-watch" rel="noopener">xGRNx/cloud-status-watch</a></td>
+          </tr>
+          <tr>
+            <th scope="row">License</th>
+            <td>
+              <span lang="en">MIT (code only — status text belongs to each provider)</span>
+              <span lang="th">MIT (เฉพาะโค้ด — ข้อความ status เป็นของผู้ให้บริการแต่ละราย)</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Stack</th>
+            <td>
+              <span lang="en">Python (standard library only) · GitHub Actions · Discord webhook</span>
+              <span lang="th">Python (ใช้แค่ standard library) · GitHub Actions · Discord webhook</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Last updated</th>
+            <td><time datetime="2026-12-10"><span lang="en">10 Dec 2026</span><span lang="th">10 ธ.ค. 2569</span></time></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <section aria-labelledby="overview-h">
+        <h2 id="overview-h"><span class="num">01</span><span lang="en">Overview</span><span lang="th">ภาพรวม</span></h2>
+        <p lang="en">cloud-status-watch reads the public status pages of Microsoft, AWS and Claude, and posts a Discord alert when an incident opens, changes status or is resolved.</p>
+        <p lang="th">cloud-status-watch อ่านหน้า status สาธารณะของ Microsoft, AWS และ Claude แล้วส่งแจ้งเตือนเข้า Discord เมื่อมีเหตุการณ์ใหม่ สถานะเปลี่ยน หรือเหตุการณ์ปิดแล้ว</p>
+        <p lang="en">It runs on GitHub Actions, so there is no server to maintain, and it only reads publicly available pages, so no vendor API keys are needed.</p>
+        <p lang="th">ทำงานบน GitHub Actions จึงไม่มี server ให้ดูแล และอ่านเฉพาะหน้าที่เปิดสาธารณะ จึงไม่ต้องใช้ API key ของผู้ให้บริการ</p>
+      </section>
+
+      <section aria-labelledby="features-h">
+        <h2 id="features-h"><span class="num">02</span><span lang="en">Features</span><span lang="th">ความสามารถ</span></h2>
+        <ul lang="en">
+          <li>Alerts for new incidents, status changes and resolved incidents</li>
+          <li>No vendor API keys — public status pages only</li>
+          <li>No packages to install — Python standard library only</li>
+          <li>Event log kept as JSONL files in the repo — no database</li>
+          <li>Optional AWS region filter (applies to alerts only, not to logging)</li>
+          <li>"Remark" warnings when a data source looks unreliable, with a follow-up when it recovers</li>
+        </ul>
+        <ul lang="th">
+          <li>แจ้งเตือนเหตุการณ์ใหม่ สถานะที่เปลี่ยน และเหตุการณ์ที่ปิดแล้ว</li>
+          <li>ไม่ต้องใช้ API key ของผู้ให้บริการ — อ่านเฉพาะหน้า status สาธารณะ</li>
+          <li>ไม่ต้องติดตั้ง package เพิ่ม — ใช้แค่ Python standard library</li>
+          <li>เก็บ log เหตุการณ์เป็นไฟล์ JSONL ใน repo — ไม่ต้องมี database</li>
+          <li>กรอง region ของ AWS ได้ (มีผลเฉพาะการแจ้งเตือน ไม่มีผลกับการเก็บ log)</li>
+          <li>ส่ง remark เตือนเมื่อแหล่งข้อมูลดูผิดปกติ และแจ้งอีกครั้งเมื่อกลับมาปกติ</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="update-h">
+        <h2 id="update-h"><span class="num">03</span><span lang="en">Latest update</span><span lang="th">อัปเดตล่าสุด</span></h2>
+        <div class="update">
+          <h3>v0.3.3 · <time datetime="2026-12-10"><span lang="en">10 Dec 2026</span><span lang="th">10 ธ.ค. 2569</span></time></h3>
+          <ul lang="en">
+            <li>Recovers automatically if the state file is corrupted (keeps a <code>.corrupt</code> copy, restarts counting, posts a remark)</li>
+            <li>Atomic state writes; fallback title for alerts without one; field names capped at 256 characters; <code>--now</code> validated</li>
+            <li>New remark <code>format_changed</code> when the Microsoft 365 feed returns an unexpected shape</li>
+            <li>README: guide for triggering runs from an external scheduler with a fine-grained token</li>
+          </ul>
+          <ul lang="th">
+            <li>กู้คืนเองเมื่อไฟล์ state เสีย (เก็บสำเนา <code>.corrupt</code> เริ่มนับใหม่ และส่ง remark)</li>
+            <li>เขียน state แบบ atomic / มีหัวข้อสำรองเมื่อแจ้งเตือนไม่มี Title / จำกัดชื่อ field ไม่เกิน 256 ตัวอักษร / ตรวจค่า <code>--now</code></li>
+            <li>remark ใหม่ <code>format_changed</code> เมื่อข้อมูลจาก Microsoft 365 มีรูปแบบผิดไปจากปกติ</li>
+            <li>README: เพิ่มวิธีสั่งรันจาก scheduler ภายนอกด้วย fine-grained token</li>
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="issues-h">
+        <h2 id="issues-h"><span class="num">04</span><span lang="en">Known issues</span><span lang="th">ข้อจำกัดที่ทราบ</span></h2>
+        <ul lang="en">
+          <li>Only widespread incidents are visible. Problems limited to specific tenants or regions may never appear on public status pages.</li>
+          <li>Microsoft's status endpoints are undocumented and may change or disappear.</li>
+          <li>GitHub's built-in schedule runs only a few times a day in practice, so reliable monitoring needs an external scheduler (see README).</li>
+          <li>This is a notification aid, not an authoritative source — always confirm on each provider's own status page.</li>
+        </ul>
+        <ul lang="th">
+          <li>เห็นเฉพาะเหตุการณ์ใหญ่ ปัญหาที่กระทบเฉพาะบาง tenant หรือบาง region อาจไม่ขึ้นบนหน้า status สาธารณะเลย</li>
+          <li>endpoint ของ Microsoft ไม่มีเอกสารทางการ อาจเปลี่ยนหรือถูกปิดได้</li>
+          <li>ตัวตั้งเวลาของ GitHub รันจริงเพียงไม่กี่ครั้งต่อวัน ถ้าต้องการให้เฝ้าระวังได้สม่ำเสมอ ควรใช้ scheduler ภายนอก (ดู README)</li>
+          <li>เป็นเครื่องช่วยแจ้งเตือน ไม่ใช่แหล่งข้อมูลทางการ — ควรยืนยันกับหน้า status ของผู้ให้บริการทุกครั้ง</li>
+        </ul>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Nat · xGRNx</span>
+      <span>Rev 2.0</span>
+    </div>
+  </footer>
+</body>
+</html>

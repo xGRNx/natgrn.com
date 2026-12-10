@@ -1,25 +1,47 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-title-en="Not found · Nat · xGRNx" data-title-th="ไม่พบหน้านี้ · Nat · xGRNx">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>404 · natgrn.com</title>
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#0b0f0d">
+  <title>Not found · Nat · xGRNx</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
+  <script src="/theme.js"></script>
+  <script src="/main.js" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <a class="mark" href="/" aria-label="natgrn.com home"><span class="mark-dot" aria-hidden="true"></span>natgrn</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">Nat <span>· xGRNx</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="/"><span lang="en">Home</span><span lang="th">หน้าแรก</span></a>
+        <a href="/projects/"><span lang="en">Projects</span><span lang="th">โปรเจกต์</span></a>
+        <div class="toggles">
+          <button type="button" class="toggle" id="lang-toggle" aria-label="เปลี่ยนเป็นภาษาไทย">TH</button>
+          <button type="button" class="toggle" id="theme-toggle" aria-label="Toggle theme"><span class="theme-icon" aria-hidden="true"></span></button>
+        </div>
+      </nav>
+    </div>
   </header>
+
   <main id="main">
-    <section class="hero">
-      <p class="handle"><span class="prompt" aria-hidden="true">~/</span>404</p>
-      <h1>Not found</h1>
-      <p class="tagline">This page doesn't exist. <a href="/">Go home →</a></p>
-    </section>
+    <div class="wrap">
+      <div class="doc-head">
+        <p class="eyebrow">404</p>
+        <h1><span lang="en">Not found</span><span lang="th">ไม่พบหน้านี้</span></h1>
+        <p class="lede" lang="en">No record of this page. It may have moved, or never existed.</p>
+        <p class="lede" lang="th">ไม่พบหน้านี้ในระบบ อาจถูกย้ายไปแล้ว หรือไม่เคยมีอยู่</p>
+      </div>
+      <p><a href="/"><span lang="en">← Back to home</span><span lang="th">← กลับหน้าแรก</span></a></p>
+    </div>
   </main>
-  <footer class="footer"><p>© 2026 Nat Green</p></footer>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Nat · xGRNx</span>
+      <span>Rev 2.0</span>
+    </div>
+  </footer>
 </body>
 </html>

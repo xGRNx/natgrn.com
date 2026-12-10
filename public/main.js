@@ -1,53 +1,84 @@
+/* natgrn.com — main.js
+ * Language: both languages are already in the HTML (lang="en" / lang="th");
+ * CSS hides one based on <html data-lang>. This file only flips the value.
+ * Theme: flips <html data-theme> and remembers the choice.
+ */
 (function () {
-  "use strict";
+  'use strict';
+  var root = document.documentElement;
+  var darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
-  // English text lives in index.html so the page reads fine without JavaScript.
-  // Thai text is swapped in from here.
-  var TH = {
-    "skip": "ข้ามไปที่เนื้อหา",
-    "about.h": "เกี่ยวกับ",
-    "about.p1": "ผมทำงานตรงจุดที่ governance กับเทคโนโลยีมาบรรจบกัน คือดูว่าระบบต่าง ๆ ถูกควบคุมอย่างไร และทำไมถึงควบคุมแบบนั้น เส้นทางของผมผ่านมาทั้ง HR, communications, IT และ audit เลยมักมองระบบจากมากกว่าหนึ่งมุม",
-    "about.p2": "นอกเวลางาน ผมชอบสร้างเครื่องมือเล็ก ๆ ไว้แก้ปัญหาที่เจอเองจริง ๆ ส่วนใหญ่อยู่บน GitHub",
-    "projects.h": "โปรเจกต์",
-    "p.csw": "เฝ้าดูสถานะบริการของ Microsoft, AWS และ Claude แล้วส่งแจ้งเตือนเข้า Discord เมื่อมีปัญหา จะได้รู้เรื่องระบบล่มได้เร็ว",
-    "p.form": "ฟอร์มบนเว็บสำหรับกรอกแบบรายงานผล IT Audit ของ ก.ล.ต. แล้ว export กลับเป็น Excel และ PDF ทุกอย่างทำงานใน browser ไม่มีข้อมูลถูกเก็บบน server",
-    "p.ticker": "Widget แสดงราคาคริปโตและอัตราแลกเปลี่ยน บนจอสัมผัสของเคส HYTE Y70 ทำงานเป็น web-view widget ของ Nexus",
-    "links.h": "ลิงก์"
-  };
-
-  var nodes = Array.prototype.slice.call(document.querySelectorAll("[data-i18n]"));
-  var EN = {};
-  nodes.forEach(function (el) { EN[el.getAttribute("data-i18n")] = el.textContent; });
-
-  var buttons = Array.prototype.slice.call(document.querySelectorAll(".lang button"));
-
-  function apply(lang) {
-    var dict = lang === "th" ? TH : EN;
-    nodes.forEach(function (el) {
-      var key = el.getAttribute("data-i18n");
-      if (dict[key]) el.textContent = dict[key];
-    });
-    document.documentElement.lang = lang;
-    buttons.forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
-    });
+  function save(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) { /* ignore */ }
   }
 
-  function saved() {
-    try { return localStorage.getItem("lang"); } catch (e) { return null; }
-  }
-  function save(lang) {
-    try { localStorage.setItem("lang", lang); } catch (e) { /* storage unavailable: ignore */ }
+  /* ---------- Language ---------- */
+  function currentLang() {
+    return root.getAttribute('data-lang') === 'th' ? 'th' : 'en';
   }
 
-  buttons.forEach(function (b) {
-    b.addEventListener("click", function () {
-      var lang = b.getAttribute("data-lang");
-      apply(lang);
-      save(lang);
-    });
-  });
+  function applyLang(lang) {
+    root.setAttribute('data-lang', lang);
+    root.lang = lang;
+    var title = root.getAttribute('data-title-' + lang);
+    if (title) { document.title = title; }
+    var btn = document.getElementById('lang-toggle');
+    if (btn) {
+      btn.textContent = lang === 'th' ? 'EN' : 'TH';
+      btn.setAttribute('aria-label', lang === 'th' ? 'Switch to English' : 'เปลี่ยนเป็นภาษาไทย');
+    }
+  }
 
-  var initial = saved();
-  if (initial === "th") apply("th");
+  /* ---------- Theme ---------- */
+  function currentTheme() {
+    var t = root.getAttribute('data-theme');
+    if (t === 'light' || t === 'dark') { return t; }
+    return darkQuery && darkQuery.matches ? 'dark' : 'light';
+  }
+
+  function labelTheme() {
+    var btn = document.getElementById('theme-toggle');
+    if (!btn) { return; }
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    btn.setAttribute('aria-label', next === 'dark' ? 'Switch to dark theme' : 'Switch to light theme');
+    btn.setAttribute('title', next === 'dark' ? 'Dark' : 'Light');
+  }
+
+  function init() {
+    applyLang(currentLang());
+    labelTheme();
+
+    var langBtn = document.getElementById('lang-toggle');
+    if (langBtn) {
+      langBtn.addEventListener('click', function () {
+        var next = currentLang() === 'th' ? 'en' : 'th';
+        applyLang(next);
+        save('lang', next);
+      });
+    }
+
+    var themeBtn = document.getElementById('theme-toggle');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', function () {
+        var next = currentTheme() === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        save('theme', next);
+        labelTheme();
+      });
+    }
+
+    /* Keep the button label right if the system theme changes
+       while the visitor has not picked one. */
+    if (darkQuery) {
+      var onChange = function () { labelTheme(); };
+      if (darkQuery.addEventListener) { darkQuery.addEventListener('change', onChange); }
+      else if (darkQuery.addListener) { darkQuery.addListener(onChange); }
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 })();
