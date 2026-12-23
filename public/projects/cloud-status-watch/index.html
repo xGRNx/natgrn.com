@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <th scope="row">Version</th>
-            <td>v0.3.3 · <time datetime="2026-12-10"><span lang="en">10 Dec 2026</span><span lang="th">10 ธ.ค. 2569</span></time></td>
+            <td>v0.3.4 · <time datetime="2026-12-14"><span lang="en">14 Dec 2026</span><span lang="th">14 ธ.ค. 2569</span></time></td>
           </tr>
           <tr>
             <th scope="row">Repo</th>
@@ -70,7 +70,7 @@
           </tr>
           <tr>
             <th scope="row">Last updated</th>
-            <td><time datetime="2026-12-10"><span lang="en">10 Dec 2026</span><span lang="th">10 ธ.ค. 2569</span></time></td>
+            <td><time datetime="2026-12-14"><span lang="en">14 Dec 2026</span><span lang="th">14 ธ.ค. 2569</span></time></td>
           </tr>
         </tbody>
       </table>
@@ -106,18 +106,14 @@
       <section aria-labelledby="update-h">
         <h2 id="update-h"><span class="num">03</span><span lang="en">Latest update</span><span lang="th">อัปเดตล่าสุด</span></h2>
         <div class="update">
-          <h3>v0.3.3 · <time datetime="2026-12-10"><span lang="en">10 Dec 2026</span><span lang="th">10 ธ.ค. 2569</span></time></h3>
+          <h3>v0.3.4 · <time datetime="2026-12-14"><span lang="en">14 Dec 2026</span><span lang="th">14 ธ.ค. 2569</span></time></h3>
           <ul lang="en">
-            <li>Recovers automatically if the state file is corrupted (keeps a <code>.corrupt</code> copy, restarts counting, posts a remark)</li>
-            <li>Atomic state writes; fallback title for alerts without one; field names capped at 256 characters; <code>--now</code> validated</li>
-            <li>New remark <code>format_changed</code> when the Microsoft 365 feed returns an unexpected shape</li>
-            <li>README: guide for triggering runs from an external scheduler with a fine-grained token</li>
+            <li>Retries saving state and logs up to 3 times when GitHub has a brief network or server error</li>
+            <li>Stops cleanly on a rebase conflict; the next run starts from the latest state on GitHub</li>
           </ul>
           <ul lang="th">
-            <li>กู้คืนเองเมื่อไฟล์ state เสีย (เก็บสำเนา <code>.corrupt</code> เริ่มนับใหม่ และส่ง remark)</li>
-            <li>เขียน state แบบ atomic / มีหัวข้อสำรองเมื่อแจ้งเตือนไม่มี Title / จำกัดชื่อ field ไม่เกิน 256 ตัวอักษร / ตรวจค่า <code>--now</code></li>
-            <li>remark ใหม่ <code>format_changed</code> เมื่อข้อมูลจาก Microsoft 365 มีรูปแบบผิดไปจากปกติ</li>
-            <li>README: เพิ่มวิธีสั่งรันจาก scheduler ภายนอกด้วย fine-grained token</li>
+            <li>ลองบันทึก state และ log ใหม่สูงสุด 3 ครั้ง เมื่อเครือข่ายหรือ server ของ GitHub ขัดข้องชั่วคราว</li>
+            <li>หยุดอย่างปลอดภัยเมื่อ rebase ชนกัน แล้วรอบถัดไปเริ่มจาก state ล่าสุดบน GitHub</li>
           </ul>
         </div>
       </section>
