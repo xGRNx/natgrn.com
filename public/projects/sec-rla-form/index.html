@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-title-en="sec-rla-form · Nat · xGRNx" data-title-th="sec-rla-form · Nat · xGRNx">
+<html lang="en" data-title-en="sec-rla-form · xGRNx" data-title-th="sec-rla-form · xGRNx">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>sec-rla-form · Nat · xGRNx</title>
+  <title>sec-rla-form · xGRNx</title>
   <meta name="description" content="sec-rla-form — a browser-based helper for the SEC Thailand Risk Level Assessment (RLA) form. Beta. Not official SEC software.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
@@ -15,7 +15,7 @@
 
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="/">Nat <span>· xGRNx</span></a>
+      <a class="brand" href="/"><img src="/img/logo.svg" alt="" width="30" height="30">xGRNx</a>
       <nav class="nav" aria-label="Main">
         <a href="/"><span lang="en">Home</span><span lang="th">หน้าแรก</span></a>
         <a href="/projects/" aria-current="page"><span lang="en">Projects</span><span lang="th">โปรเจกต์</span></a>
@@ -28,117 +28,119 @@
   </header>
 
   <main id="main">
-    <div class="wrap">
-
-      <p class="back"><a href="/projects/"><span lang="en">← All projects</span><span lang="th">← โปรเจกต์ทั้งหมด</span></a></p>
-
-      <div class="doc-head">
-        <p class="eyebrow"><span lang="en">Project</span><span lang="th">โปรเจกต์</span></p>
-        <h1>sec-rla-form</h1>
-        <p class="lede" lang="en">Helper for the SEC Thailand Risk Level Assessment (RLA) form. Beta, using the 2569 (2026) form.</p>
-        <p class="lede" lang="th">ตัวช่วยกรอกแบบประเมินระดับความเสี่ยง (RLA) ของ ก.ล.ต. รุ่น beta ใช้ฟอร์มปี 2569</p>
-        <p class="more"><a href="https://rla.natgrn.com/" rel="noopener"><span lang="en">Open the app →</span><span lang="th">เปิดใช้งานแอป →</span></a></p>
-      </div>
-
-      <div class="note" role="note">
-        <p lang="en"><strong>Disclaimer</strong><br>This is a personal project. It is not official SEC software and is not affiliated with or endorsed by the SEC Thailand. This beta uses the 2569 (2026) form, whose filing deadline has passed. Do not submit files from this version for the 2570 (2027) RLA. Always open the exported file and check it against the official form.</p>
-        <p lang="th"><strong>ข้อจำกัดความรับผิดชอบ</strong><br>เครื่องมือนี้เป็นโปรเจกต์ส่วนตัว ไม่ใช่ซอฟต์แวร์ทางการของ ก.ล.ต. และไม่มีความเกี่ยวข้องหรือได้รับการรับรองจาก ก.ล.ต. รุ่น beta นี้ใช้ฟอร์มปี 2569 ซึ่งพ้นกำหนดส่งแล้ว ห้ามใช้ไฟล์จากรุ่นนี้นำส่ง RLA ปี 2570 และผู้ใช้ต้องเปิดไฟล์ที่ export ออกมาตรวจกับแบบฟอร์มทางการทุกครั้ง</p>
-      </div>
-
-      <table class="infobox">
-        <caption><span lang="en">Key facts</span><span lang="th">ข้อมูลสำคัญ</span></caption>
-        <tbody>
-          <tr>
-            <th scope="row">Status</th>
-            <td><span class="badge badge-beta">Beta</span></td>
-          </tr>
-          <tr>
-            <th scope="row">Version</th>
-            <td>v0.1.0-beta.2 · <time datetime="2026-12-24"><span lang="en">24 Dec 2026</span><span lang="th">24 ธ.ค. 2569</span></time></td>
-          </tr>
-          <tr>
-            <th scope="row">App</th>
-            <td><a href="https://rla.natgrn.com/" rel="noopener">rla.natgrn.com</a></td>
-          </tr>
-          <tr>
-            <th scope="row">Repo</th>
-            <td><a href="https://github.com/xGRNx/sec-rla-form-2027" rel="noopener">xGRNx/sec-rla-form-2027</a></td>
-          </tr>
-          <tr>
-            <th scope="row">License</th>
-            <td>
-              <span lang="en">MIT (code only — the SEC form file <code>10979p.xlsx</code> is not covered)</span>
-              <span lang="th">MIT (เฉพาะโค้ด — ไม่ครอบคลุมไฟล์แบบฟอร์ม <code>10979p.xlsx</code> ของ ก.ล.ต.)</span>
-            </td>
-          </tr>
-          <tr>
-            <th scope="row">Stack</th>
-            <td>
-              <span lang="en">HTML · JavaScript · JSZip — runs entirely in the browser, no server</span>
-              <span lang="th">HTML · JavaScript · JSZip — ทำงานใน browser ทั้งหมด ไม่มี server</span>
-            </td>
-          </tr>
-          <tr>
-            <th scope="row">Last updated</th>
-            <td><time datetime="2026-12-24"><span lang="en">24 Dec 2026</span><span lang="th">24 ธ.ค. 2569</span></time></td>
-          </tr>
-        </tbody>
-      </table>
-
-      <section aria-labelledby="overview-h">
-        <h2 id="overview-h"><span class="num">01</span><span lang="en">Overview</span><span lang="th">ภาพรวม</span></h2>
-        <p lang="en">Businesses regulated by the SEC Thailand assess their IT risk level each year with an Excel form. This tool lets you fill that form through a web page, see the result as you go, and export it back to Excel in the original layout.</p>
-        <p lang="th">ผู้ประกอบธุรกิจภายใต้การกำกับของ ก.ล.ต. ประเมินระดับความเสี่ยงด้าน IT ทุกปีด้วยไฟล์ Excel เครื่องมือนี้ช่วยให้กรอกแบบฟอร์มนั้นผ่านหน้าเว็บ เห็นผลระหว่างกรอก แล้ว export กลับเป็น Excel ตามรูปแบบเดิม</p>
-        <p lang="en">Everything happens in your browser. Nothing is uploaded or stored on a server — you save your own progress as a file and pick it up later.</p>
-        <p lang="th">ทุกขั้นตอนทำงานใน browser ของคุณ ไม่มีข้อมูลถูกอัปโหลดหรือเก็บไว้บน server คุณบันทึกงานที่ทำค้างเป็นไฟล์ของตัวเองแล้วกลับมาทำต่อได้</p>
-      </section>
-
-      <section aria-labelledby="features-h">
-        <h2 id="features-h"><span class="num">02</span><span lang="en">Features</span><span lang="th">ความสามารถ</span></h2>
-        <ul lang="en">
-          <li>Shows the risk level as you fill in the form, how far each figure is from the threshold, and what one changed answer would do</li>
-          <li>Explains each field in plain words, separating what the form says, what the SEC's guide says (with page numbers) and what neither specifies</li>
-          <li>Compare with last year's file</li>
-          <li>Searchable company list, with the registration number filled in when the form has it</li>
-          <li>Asks you to confirm answers that the blank form has already filled in</li>
-          <li>Save and resume with a JSON file, or continue from an existing <code>.xlsx</code></li>
-          <li>Export back to Excel in the original form layout, without changing the SEC's formulas</li>
-        </ul>
-        <ul lang="th">
-          <li>แสดงระดับความเสี่ยงระหว่างกรอก ระยะห่างจากเกณฑ์ และผลถ้าเปลี่ยนคำตอบเพียงข้อเดียว</li>
-          <li>ขยายความแต่ละช่อง แยกว่าอะไรมาจากฟอร์ม อะไรมาจากคู่มือของ ก.ล.ต. (พร้อมเลขหน้า) และอะไรที่ทั้งสองไม่ได้ระบุ</li>
-          <li>เปรียบเทียบกับไฟล์ปีก่อน</li>
-          <li>ค้นหาชื่อบริษัทได้ และเติมเลขทะเบียนให้เมื่อฟอร์มมีข้อมูล</li>
-          <li>ให้ยืนยันคำตอบที่ฟอร์มเปล่าใส่ไว้ล่วงหน้า</li>
-          <li>บันทึกและทำต่อด้วยไฟล์ JSON หรือเปิดไฟล์ <code>.xlsx</code> ที่กรอกค้างไว้</li>
-          <li>export กลับเป็น Excel ตามรูปแบบเดิม โดยไม่แก้สูตรของ ก.ล.ต.</li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="update-h">
-        <h2 id="update-h"><span class="num">03</span><span lang="en">Latest update</span><span lang="th">อัปเดตล่าสุด</span></h2>
-        <div class="update">
-          <h3>v0.1.0-beta.2 · <time datetime="2026-12-24"><span lang="en">24 Dec 2026</span><span lang="th">24 ธ.ค. 2569</span></time></h3>
-          <ul lang="en">
-            <li>Field guidance checked against the SEC's 2569 guide</li>
-            <li>Required fields for small businesses now follow the guide</li>
-            <li>New company search, designed to work the same in every browser</li>
-          </ul>
-          <ul lang="th">
-            <li>เทียบคำขยายความกับคู่มือปี 2569 ของ ก.ล.ต. แล้ว</li>
-            <li>ช่องบังคับกรอกของผู้ประกอบธุรกิจขนาดเล็กเป็นไปตามคู่มือ</li>
-            <li>ช่องค้นหาบริษัทแบบใหม่ ออกแบบให้เหมือนกันทุก browser</li>
-          </ul>
+    <div class="band band-top">
+      <div class="wrap">
+        <p class="back"><a href="/projects/"><span lang="en">← All projects</span><span lang="th">← โปรเจกต์ทั้งหมด</span></a></p>
+        <div class="project-head">
+          <div class="project-title">
+            <h1>sec-rla-form</h1>
+            <p class="lede" lang="en">Helper for the SEC Thailand Risk Level Assessment (RLA) form. Beta, using the 2569 (2026) form.</p>
+            <p class="lede" lang="th">ตัวช่วยกรอกแบบประเมินระดับความเสี่ยง (RLA) ของ ก.ล.ต. รุ่น beta ใช้ฟอร์มปี 2569</p>
+          </div>
+          <span class="stamp stamp-beta"><strong>Beta</strong><time datetime="2026-12-24"><span lang="en">24 Dec 2026</span><span lang="th">24 ธ.ค. 2569</span></time></span>
+          <a class="button" href="https://rla.natgrn.com/" rel="noopener"><span lang="en">Open the app →</span><span lang="th">เปิดใช้งานแอป →</span></a>
         </div>
-      </section>
+        <div class="project-shot">
+          <img src="/img/rla-start.webp" alt="sec-rla-form" width="1600" height="1000">
+        </div>
+      </div>
+    </div>
 
+    <div class="wrap sheet-wrap">
+      <div class="sheet">
+        <dl class="docbar">
+          <div class="wide"><dt>Ref</dt><dd>P-03</dd></div>
+          <div><dt>Rev</dt><dd>v0.1.0-beta.2</dd></div>
+          <div><dt>Date</dt><dd><time datetime="2026-12-24"><span lang="en">24 Dec 2026</span><span lang="th">24 ธ.ค. 2569</span></time></dd></div>
+          <div><dt>Prepared by</dt><dd>xGRNx</dd></div>
+        </dl>
+        <div class="sheet-body project-cols">
+          <aside class="project-side">
+            <div class="note" role="note">
+              <p lang="en"><strong>Disclaimer</strong><br>This is a personal project. It is not official SEC software and is not affiliated with or endorsed by the SEC Thailand. This beta uses the 2569 (2026) form, whose filing deadline has passed. Do not submit files from this version for the 2570 (2027) RLA. Always open the exported file and check it against the official form.</p>
+              <p lang="th"><strong>ข้อจำกัดความรับผิดชอบ</strong><br>เครื่องมือนี้เป็นโปรเจกต์ส่วนตัว ไม่ใช่ซอฟต์แวร์ทางการของ ก.ล.ต. และไม่มีความเกี่ยวข้องหรือได้รับการรับรองจาก ก.ล.ต. รุ่น beta นี้ใช้ฟอร์มปี 2569 ซึ่งพ้นกำหนดส่งแล้ว ห้ามใช้ไฟล์จากรุ่นนี้นำส่ง RLA ปี 2570 และผู้ใช้ต้องเปิดไฟล์ที่ export ออกมาตรวจกับแบบฟอร์มทางการทุกครั้ง</p>
+            </div>
+            <div class="facts">
+              <h2><span lang="en">Key facts</span><span lang="th">ข้อมูลสำคัญ</span></h2>
+              <dl>
+                <div>
+                  <dt>App</dt>
+                  <dd><a href="https://rla.natgrn.com/" rel="noopener">rla.natgrn.com</a></dd>
+                </div>
+                <div>
+                  <dt>Repo</dt>
+                  <dd><a href="https://github.com/xGRNx/sec-rla-form-2027" rel="noopener">xGRNx/sec-rla-form-2027</a></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><span lang="en">MIT (code only — the SEC form file <code>10979p.xlsx</code> is not covered)</span><span lang="th">MIT (เฉพาะโค้ด — ไม่ครอบคลุมไฟล์แบบฟอร์ม <code>10979p.xlsx</code> ของ ก.ล.ต.)</span></dd>
+                </div>
+                <div>
+                  <dt>Stack</dt>
+                  <dd><span lang="en">HTML · JavaScript · JSZip — runs entirely in the browser, no server</span><span lang="th">HTML · JavaScript · JSZip — ทำงานใน browser ทั้งหมด ไม่มี server</span></dd>
+                </div>
+              </dl>
+            </div>
+          </aside>
+
+          <div class="project-main">
+            <section aria-labelledby="overview-h">
+              <h2 id="overview-h"><span class="num">01</span><span lang="en">Overview</span><span lang="th">ภาพรวม</span></h2>
+              <p lang="en">Businesses regulated by the SEC Thailand assess their IT risk level each year with an Excel form. This tool lets you fill that form through a web page, see the result as you go, and export it back to Excel in the original layout.</p>
+              <p lang="th">ผู้ประกอบธุรกิจภายใต้การกำกับของ ก.ล.ต. ประเมินระดับความเสี่ยงด้าน IT ทุกปีด้วยไฟล์ Excel เครื่องมือนี้ช่วยให้กรอกแบบฟอร์มนั้นผ่านหน้าเว็บ เห็นผลระหว่างกรอก แล้ว export กลับเป็น Excel ตามรูปแบบเดิม</p>
+              <p lang="en">Everything happens in your browser. Nothing is uploaded or stored on a server — you save your own progress as a file and pick it up later.</p>
+              <p lang="th">ทุกขั้นตอนทำงานใน browser ของคุณ ไม่มีข้อมูลถูกอัปโหลดหรือเก็บไว้บน server คุณบันทึกงานที่ทำค้างเป็นไฟล์ของตัวเองแล้วกลับมาทำต่อได้</p>
+            </section>
+
+            <section aria-labelledby="features-h">
+              <h2 id="features-h"><span class="num">02</span><span lang="en">Features</span><span lang="th">ความสามารถ</span></h2>
+              <ul lang="en">
+                <li>Shows the risk level as you fill in the form, how far each figure is from the threshold, and what one changed answer would do</li>
+                <li>Explains each field in plain words, separating what the form says, what the SEC's guide says (with page numbers) and what neither specifies</li>
+                <li>Compare with last year's file</li>
+                <li>Searchable company list, with the registration number filled in when the form has it</li>
+                <li>Asks you to confirm answers that the blank form has already filled in</li>
+                <li>Save and resume with a JSON file, or continue from an existing <code>.xlsx</code></li>
+                <li>Export back to Excel in the original form layout, without changing the SEC's formulas</li>
+              </ul>
+              <ul lang="th">
+                <li>แสดงระดับความเสี่ยงระหว่างกรอก ระยะห่างจากเกณฑ์ และผลถ้าเปลี่ยนคำตอบเพียงข้อเดียว</li>
+                <li>ขยายความแต่ละช่อง แยกว่าอะไรมาจากฟอร์ม อะไรมาจากคู่มือของ ก.ล.ต. (พร้อมเลขหน้า) และอะไรที่ทั้งสองไม่ได้ระบุ</li>
+                <li>เปรียบเทียบกับไฟล์ปีก่อน</li>
+                <li>ค้นหาชื่อบริษัทได้ และเติมเลขทะเบียนให้เมื่อฟอร์มมีข้อมูล</li>
+                <li>ให้ยืนยันคำตอบที่ฟอร์มเปล่าใส่ไว้ล่วงหน้า</li>
+                <li>บันทึกและทำต่อด้วยไฟล์ JSON หรือเปิดไฟล์ <code>.xlsx</code> ที่กรอกค้างไว้</li>
+                <li>export กลับเป็น Excel ตามรูปแบบเดิม โดยไม่แก้สูตรของ ก.ล.ต.</li>
+              </ul>
+            </section>
+
+            <section aria-labelledby="update-h">
+              <h2 id="update-h"><span class="num">03</span><span lang="en">Latest update</span><span lang="th">อัปเดตล่าสุด</span></h2>
+              <div class="update">
+                <h3>v0.1.0-beta.2 · <time datetime="2026-12-24"><span lang="en">24 Dec 2026</span><span lang="th">24 ธ.ค. 2569</span></time></h3>
+                <ul lang="en">
+                  <li>Field guidance checked against the SEC's 2569 guide</li>
+                  <li>Required fields for small businesses now follow the guide</li>
+                  <li>New company search, designed to work the same in every browser</li>
+                </ul>
+                <ul lang="th">
+                  <li>เทียบคำขยายความกับคู่มือปี 2569 ของ ก.ล.ต. แล้ว</li>
+                  <li>ช่องบังคับกรอกของผู้ประกอบธุรกิจขนาดเล็กเป็นไปตามคู่มือ</li>
+                  <li>ช่องค้นหาบริษัทแบบใหม่ ออกแบบให้เหมือนกันทุก browser</li>
+                </ul>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <span>© 2026 Nat · xGRNx</span>
-      <span>Rev 2.0</span>
+      <span>© 2026 xGRNx</span>
+      <a href="https://github.com/xGRNx" rel="me noopener">github.com/xGRNx</a>
+      <span>Rev 3.0</span>
     </div>
   </footer>
 </body>
