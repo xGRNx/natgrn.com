@@ -25,7 +25,8 @@ natgrn.com/
 │   ├── 404.html
 │   └── _headers            # Security headers (CSP etc.)
 ├── README.md
-└── LICENSE
+├── TRADEMARKS.md           # Terms for the xGRNx name, logo and icons
+└── LICENSE                 # MIT, code only
 ```
 
 ## Editing
@@ -59,4 +60,6 @@ Connected to Cloudflare Workers through GitHub: every commit to `main` deploys a
 
 ## License
 
-MIT, except the fonts in `public/fonts/`, which are IBM Plex under the SIL Open Font License 1.1 (see `OFL.txt` there).
+- **Code:** MIT (see [LICENSE](LICENSE))
+- **xGRNx name, logo and project icons:** © 2026 xGRNx, all rights reserved. Not covered by MIT. See [TRADEMARKS.md](TRADEMARKS.md). If you fork this repository, please use your own name and logo.
+- **Fonts in `public/fonts/`:** IBM Plex, SIL Open Font License 1.1 (see `OFL.txt` there)
