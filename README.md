@@ -20,8 +20,10 @@ natgrn.com/
 │   ├── main.js             # EN/TH and light/dark toggle buttons
 │   ├── style.css           # Dark band + working-paper sheet, light/dark via CSS variables
 │   ├── favicon.svg         # xGRNx logo on a dark tile
-│   ├── img/                # Logo, project icons (app-*.svg) and app screenshots (*.webp)
+│   ├── img/                # Logo (SVG, PNG), link preview (og-image.png), project icons (app-*.svg), app screenshots (*.webp)
 │   ├── fonts/              # IBM Plex subsets (WOFF2) and their licence (OFL.txt)
+│   ├── robots.txt          # Lets search engines in and points to the sitemap
+│   ├── sitemap.xml         # Pages and their images, for search engines
 │   ├── 404.html
 │   └── _headers            # Security headers (CSP etc.)
 ├── README.md
@@ -42,9 +44,10 @@ natgrn.com/
   2. Card on `/projects/`: version and the date on the stamp
   3. Project page: the date on the stamp, Rev and Date in the bar at the top of the sheet, and the Latest update section. Update Features too if something new was added
   4. Screenshots in `public/img/` if the app looks different. Use the blank form or made-up data only
-- **New version of this site:** update `Rev` in the footer of all 6 pages, and Rev and Date in the bar on the home page and `/projects/`.
+- **New version of this site:** update `Rev` in the footer of all 6 pages, Rev and Date in the bar on the home page and `/projects/` (Rev only on the 404 page), and `lastmod` in `sitemap.xml` for the pages that changed.
+- **New page:** give it its own `canonical` and `og:` tags, and add it to `sitemap.xml`.
 - **Screenshots:** the home page uses `itaudit-controls.webp` and `itaudit-finding.webp`; the project pages use `itaudit-controls.webp` and `rla-start.webp`. All are 1600 × 1000 px.
-- **No inline script or style:** the CSP in `_headers` blocks them. Put scripts and styles in their own files.
+- **No inline script or style:** the CSP in `_headers` blocks them. Put scripts and styles in their own files. The `application/ld+json` block on the home page is data for search engines, not code; the browser never runs it.
 
 ## Deploy
 
@@ -55,6 +58,7 @@ Connected to Cloudflare Workers through GitHub: every commit to `main` deploys a
 - v1.0 — Landing page: hero, about, projects, links, EN/TH switch
 - v2.0 — Projects section with per-project pages, light/dark theme, audit-document redesign
 - v3.0 — New look (dark band with a working-paper sheet), xGRNx logo and project icons, Ref numbers, self-hosted fonts
+- v3.1 — Logo described for search engines (alt text, PNG, structured data, sitemap) and link preview image
 - Next — Project page for iso27001-internal-audit when development starts
 - Idea — Status page for cloud-status-watch
 

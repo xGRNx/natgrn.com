@@ -1,11 +1,11 @@
-xGRNx logo and project icons (logo.svg, app-*.svg)
+xGRNx logo and project icons (logo.svg, xgrnx-logo.png, og-image.png, app-*.svg)
 
 (c) 2026 xGRNx. All rights reserved.
 These files are not covered by the MIT License of this repository.
 Please do not use them as your own brand, or in a way that suggests
 xGRNx made or endorses your work.
 
-โลโก้ xGRNx และไอคอนโปรเจกต์ (logo.svg, app-*.svg)
+โลโก้ xGRNx และไอคอนโปรเจกต์ (logo.svg, xgrnx-logo.png, og-image.png, app-*.svg)
 
 (c) 2026 xGRNx สงวนสิทธิ์
 ไฟล์เหล่านี้ไม่อยู่ภายใต้ MIT License ของ repo นี้

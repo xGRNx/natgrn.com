@@ -8,7 +8,7 @@
 
 - ชื่อ xGRNx
 - โลโก้ xGRNx คือตัว G กับ x สีเขียว ทุกสี ทุกขนาด และทุกรูปแบบไฟล์
-- ไอคอนของโปรเจกต์ที่ใช้โลโก้นี้ รวมถึง `public/favicon.svg`, `public/img/logo.svg` และ `public/img/app-*.svg`
+- ไอคอนของโปรเจกต์ที่ใช้โลโก้นี้ รวมถึง `public/favicon.svg`, `public/img/logo.svg`, `public/img/xgrnx-logo.png`, `public/img/og-image.png` และ `public/img/app-*.svg`
 
 ### ทำได้โดยไม่ต้องขอ
 
@@ -40,7 +40,7 @@ The code in this repository is under the MIT License (see `LICENSE`). The MIT Li
 
 - The xGRNx name
 - The xGRNx logo, a letter G with a green x, in any colour, size or file format
-- The project icons built on that logo, including `public/favicon.svg`, `public/img/logo.svg` and `public/img/app-*.svg`
+- The project icons built on that logo, including `public/favicon.svg`, `public/img/logo.svg`, `public/img/xgrnx-logo.png`, `public/img/og-image.png` and `public/img/app-*.svg`
 
 ### You may, without asking
 
