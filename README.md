@@ -14,6 +14,7 @@ natgrn.com/
 │   ├── projects/
 │   │   ├── index.html      # Project list (Main / Planned / Other)
 │   │   ├── sec-itaudit-form/index.html
+│   │   ├── sec-rla-form/index.html
 │   │   └── cloud-status-watch/index.html
 │   ├── theme.js            # Loaded in <head>: applies saved theme/language before first paint
 │   ├── main.js             # EN/TH and light/dark toggle buttons
@@ -29,9 +30,9 @@ natgrn.com/
 
 - **Text (both languages):** each page holds English and Thai side by side in the HTML, marked `lang="en"` and `lang="th"`. CSS shows one language based on `<html data-lang>`; there is no translation list in JavaScript.
 - **Page title in Thai:** set `data-title-th` (and `data-title-en`) on the `<html>` tag.
-- **Add a project card:** copy one `<li class="card">` in `public/projects/index.html`. Use `badge-active` or `badge-planned` for the status label.
+- **Add a project card:** copy one `<li class="card">` in `public/projects/index.html`. Use `badge-active`, `badge-beta` or `badge-planned` for the status label.
 - **Add a project page:** copy one folder under `public/projects/`, rename it, and edit its content.
-- **New version of a project:** the version number appears in three places — the card on the home page, the card on `/projects/`, and the key-facts table on the project page.
+- **New version of a project:** update the version on the card on the home page (if the project is featured there), the card on `/projects/`, and the project page — Version and Last updated in the key-facts table, and the Latest update section. Update Features too if something new was added.
 - **No inline script or style:** the CSP in `_headers` blocks them. Put scripts and styles in their own files.
 
 ## Deploy

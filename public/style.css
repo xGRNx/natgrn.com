@@ -16,6 +16,8 @@
   --accent-soft: #e6f0ea;
   --planned: #8a5a12;
   --planned-soft: #f6ecd9;
+  --beta: #285a8f;
+  --beta-soft: #e4edf7;
   --note-bg: #f5f2ea;
 
   --font-sans: system-ui, -apple-system, "Segoe UI", "Noto Sans Thai", "Leelawadee UI", "Thonburi", Tahoma, sans-serif;
@@ -37,6 +39,8 @@
     --accent-soft: #1d2a24;
     --planned: #e0b36a;
     --planned-soft: #2b2418;
+    --beta: #8ab8e6;
+    --beta-soft: #1a2633;
     --note-bg: #1c1f24;
     color-scheme: dark;
   }
@@ -53,6 +57,8 @@
   --accent-soft: #1d2a24;
   --planned: #e0b36a;
   --planned-soft: #2b2418;
+  --beta: #8ab8e6;
+  --beta-soft: #1a2633;
   --note-bg: #1c1f24;
   color-scheme: dark;
 }
@@ -296,6 +302,7 @@ section li { margin: 0.2rem 0; }
 }
 .badge-active { color: var(--accent); background: var(--accent-soft); }
 .badge-planned { color: var(--planned); background: var(--planned-soft); }
+.badge-beta { color: var(--beta); background: var(--beta-soft); }
 
 /* ---------- Info box (project pages) ---------- */
 .infobox {
