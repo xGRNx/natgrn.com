@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://natgrn.com/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://natgrn.com/img/xgrnx-logo.png</image:loc></image:image>
     <image:image><image:loc>https://natgrn.com/img/logo.svg</image:loc></image:image>
     <image:image><image:loc>https://natgrn.com/img/itaudit-controls.webp</image:loc></image:image>
@@ -10,11 +10,12 @@
   </url>
   <url>
     <loc>https://natgrn.com/projects/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://natgrn.com/img/app-sec-itaudit-form.svg</image:loc></image:image>
     <image:image><image:loc>https://natgrn.com/img/app-cloud-status-watch.svg</image:loc></image:image>
     <image:image><image:loc>https://natgrn.com/img/app-sec-rla-form.svg</image:loc></image:image>
     <image:image><image:loc>https://natgrn.com/img/app-y70-nexus-ticker.svg</image:loc></image:image>
+    <image:image><image:loc>https://natgrn.com/img/app-standards-audit-helper.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://natgrn.com/projects/sec-itaudit-form/</loc>
@@ -25,6 +26,11 @@
     <loc>https://natgrn.com/projects/sec-rla-form/</loc>
     <lastmod>2026-12-25</lastmod>
     <image:image><image:loc>https://natgrn.com/img/rla-start.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://natgrn.com/projects/standards-audit-helper/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://natgrn.com/img/standards-annex.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://natgrn.com/projects/cloud-status-watch/</loc>
