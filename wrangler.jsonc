@@ -1,11 +1,15 @@
 {
-  // Static site served by Cloudflare Workers (assets only, no server code).
+  // Static site served by Cloudflare Workers. Files in ./public are served directly.
+  // The Worker script only answers /api/status and passes everything else back to the files.
   "name": "natgrn-com",
+  "main": "./worker/index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
   "preview_urls": false,
   "assets": {
     "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     "not_found_handling": "404-page"
   }
 }

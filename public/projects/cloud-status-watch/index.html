@@ -48,13 +48,14 @@
             <h1>cloud-status-watch</h1>
             <p class="lede" lang="en">Public cloud status feeds → Discord alerts. No API keys, runs on GitHub Actions.</p>
             <p class="lede" lang="th">หน้า status สาธารณะของผู้ให้บริการ cloud → แจ้งเตือนเข้า Discord ไม่ต้องใช้ API key ทำงานบน GitHub Actions</p>
+            <p class="head-action"><a class="button" href="/status/"><span lang="en">Open the status page →</span><span lang="th">เปิดหน้าสถานะ →</span></a></p>
           </div>
           <div class="alerts alerts-wide" aria-hidden="true">
             <div class="alert alert-new"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10"></circle><path d="M13 8v6M13 18v.1"></path></svg><span lang="en">New incident</span><span lang="th">พบ incident ใหม่</span></div>
             <div class="alert alert-update"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10"></circle><path d="M8 13h.1M13 13h.1M18 13h.1"></path></svg><span lang="en">Update posted</span><span lang="th">มี update</span></div>
             <div class="alert alert-ok"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10"></circle><path d="M8.5 13.5l3 3 6-6.5"></path></svg><span lang="en">Back to normal</span><span lang="th">กลับสู่สถานะปกติ</span></div>
           </div>
-          <span class="stamp"><strong>Active</strong><time datetime="2026-12-14"><span lang="en">14 Dec 2026</span><span lang="th">14 ธ.ค. 2569</span></time></span>
+          <span class="stamp"><strong>Active</strong><time datetime="2027-01-01"><span lang="en">1 Jan 2027</span><span lang="th">1 ม.ค. 2570</span></time></span>
         </div>
       </div>
     </div>
@@ -63,8 +64,8 @@
       <div class="sheet">
         <dl class="docbar">
           <div class="wide"><dt>Ref</dt><dd>P-02</dd></div>
-          <div><dt>Rev</dt><dd>v0.3.4</dd></div>
-          <div><dt>Date</dt><dd><time datetime="2026-12-14"><span lang="en">14 Dec 2026</span><span lang="th">14 ธ.ค. 2569</span></time></dd></div>
+          <div><dt>Rev</dt><dd>v0.4.0</dd></div>
+          <div><dt>Date</dt><dd><time datetime="2027-01-01"><span lang="en">1 Jan 2027</span><span lang="th">1 ม.ค. 2570</span></time></dd></div>
           <div><dt>Prepared by</dt><dd>xGRNx</dd></div>
         </dl>
         <div class="sheet-body project-cols">
@@ -101,6 +102,7 @@
               <h2 id="features-h"><span class="num">02</span><span lang="en">Features</span><span lang="th">ความสามารถ</span></h2>
               <ul lang="en">
                 <li>Alerts for new incidents, status changes and resolved incidents</li>
+                <li>A public <a href="/status/">status page</a> with open incidents and the last 7 days, no Discord needed</li>
                 <li>No vendor API keys — public status pages only</li>
                 <li>No packages to install — Python standard library only</li>
                 <li>Event log kept as JSONL files in the repo — no database</li>
@@ -109,6 +111,7 @@
               </ul>
               <ul lang="th">
                 <li>แจ้งเตือนเหตุการณ์ใหม่ สถานะที่เปลี่ยน และเหตุการณ์ที่ปิดแล้ว</li>
+                <li>มี<a href="/status/">หน้าสถานะ</a>สาธารณะ แสดงเหตุที่เปิดอยู่และ 7 วันล่าสุด ไม่ต้องใช้ Discord</li>
                 <li>ไม่ต้องใช้ API key ของผู้ให้บริการ — อ่านเฉพาะหน้า status สาธารณะ</li>
                 <li>ไม่ต้องติดตั้ง package เพิ่ม — ใช้แค่ Python standard library</li>
                 <li>เก็บ log เหตุการณ์เป็นไฟล์ JSONL ใน repo — ไม่ต้องมี database</li>
@@ -120,14 +123,16 @@
             <section aria-labelledby="update-h">
               <h2 id="update-h"><span class="num">03</span><span lang="en">Latest update</span><span lang="th">อัปเดตล่าสุด</span></h2>
               <div class="update">
-                <h3>v0.3.4 · <time datetime="2026-12-14"><span lang="en">14 Dec 2026</span><span lang="th">14 ธ.ค. 2569</span></time></h3>
+                <h3>v0.4.0 · <time datetime="2027-01-01"><span lang="en">1 Jan 2027</span><span lang="th">1 ม.ค. 2570</span></time></h3>
                 <ul lang="en">
-                  <li>Retries saving state and logs up to 3 times when GitHub has a brief network or server error</li>
-                  <li>Stops cleanly on a rebase conflict; the next run starts from the latest state on GitHub</li>
+                  <li>Writes a status summary file, which the new <a href="/status/">status page</a> reads</li>
+                  <li>HTTP 401, 403 and 429 from a source now raise a remark only after 2 failed runs in a row, to cut noise</li>
+                  <li>Every run starts from the latest commit, so a queued run no longer uses outdated state</li>
                 </ul>
                 <ul lang="th">
-                  <li>ลองบันทึก state และ log ใหม่สูงสุด 3 ครั้ง เมื่อเครือข่ายหรือ server ของ GitHub ขัดข้องชั่วคราว</li>
-                  <li>หยุดอย่างปลอดภัยเมื่อ rebase ชนกัน แล้วรอบถัดไปเริ่มจาก state ล่าสุดบน GitHub</li>
+                  <li>สร้างไฟล์สรุปสถานะ ซึ่ง<a href="/status/">หน้าสถานะ</a>ใหม่นำไปแสดง</li>
+                  <li>HTTP 401, 403 และ 429 จากแหล่งข้อมูลจะแจ้ง remark เมื่อเกิดติดกัน 2 รอบ เพื่อลดข้อความรบกวน</li>
+                  <li>ทุกรอบเริ่มจาก commit ล่าสุด รอบที่รอคิวจึงไม่ใช้ state เก่า</li>
                 </ul>
               </div>
             </section>
@@ -157,7 +162,7 @@
     <div class="wrap">
       <span>© 2026 xGRNx</span>
       <a href="https://github.com/xGRNx" rel="me noopener">github.com/xGRNx</a>
-      <span>Rev 3.2</span>
+      <span>Rev 3.3</span>
     </div>
   </footer>
 </body>
