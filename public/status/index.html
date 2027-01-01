@@ -62,9 +62,10 @@
               <h2 id="open-h"><span lang="en">Open now</span><span lang="th">ยังเปิดอยู่</span></h2>
               <ul class="boxes" id="open-list"></ul>
             </section>
-            <section aria-labelledby="notices-h" id="notices" hidden>
-              <h2 id="notices-h"><span lang="en">AWS notices, last 24 hours</span><span lang="th">ประกาศของ AWS ใน 24 ชั่วโมงล่าสุด</span></h2>
-              <ul class="boxes" id="notice-list"></ul>
+            <section aria-labelledby="ongoing-h" id="ongoing" hidden>
+              <h2 id="ongoing-h"><span lang="en">Ongoing</span><span lang="th">เหตุต่อเนื่อง</span></h2>
+              <p class="sub"><span lang="en">Not closed by the provider, but without an update for more than 7 days.</span><span lang="th">ผู้ให้บริการยังไม่ประกาศปิด แต่ไม่มีอัปเดตเกิน 7 วัน</span></p>
+              <ul class="boxes" id="ongoing-list"></ul>
             </section>
           </div>
 
@@ -84,7 +85,7 @@
                   <li>Not affiliated with or endorsed by Microsoft, Amazon Web Services or Anthropic.</li>
                   <li>Problems limited to some organizations or regions may never be announced publicly.</li>
                   <li>“UPenn copy” marks Microsoft 365 incidents taken from a page published by the University of Pennsylvania, a third party. It shows what its tenant sees, which may differ from yours.</li>
-                  <li>The AWS feed does not say which incidents are still open, so this page shows notices from the last 24 hours.</li>
+                  <li>The AWS feed has no status field. An AWS incident counts as open until AWS posts that the service is back to normal or removes it from the feed.</li>
                   <li>“Investigation suspended” means Microsoft is waiting for more information. These are not confirmed as active or as fixed, so they are not counted.</li>
                   <li>Durations run from when this project first saw an incident until it closed.</li>
                   <li>Data is read about every 10 minutes, and every 30 minutes for the UPenn copy. Times are in your device's time zone.</li>
@@ -94,7 +95,7 @@
                   <li>ไม่เกี่ยวข้องและไม่ได้รับการรับรองจาก Microsoft, Amazon Web Services หรือ Anthropic</li>
                   <li>ปัญหาที่กระทบเฉพาะบางองค์กรหรือบาง region อาจไม่ถูกประกาศต่อสาธารณะเลย</li>
                   <li>“สำเนาจาก UPenn” คือเหตุของ Microsoft 365 จากหน้าที่ University of Pennsylvania ซึ่งเป็นบุคคลที่สามเผยแพร่ เป็นมุมมองของ tenant เขา อาจไม่ตรงกับของคุณ</li>
-                  <li>feed ของ AWS ไม่บอกว่าเหตุใดยังเปิดอยู่ จึงแสดงประกาศใน 24 ชั่วโมงล่าสุดแทน</li>
+                  <li>feed ของ AWS ไม่มีช่องสถานะ จึงนับว่าเหตุยังเปิดอยู่จนกว่า AWS จะประกาศว่ากลับมาปกติ หรือถอดเหตุนั้นออกจาก feed</li>
                   <li>“พักการตรวจสอบ” คือ Microsoft รอข้อมูลเพิ่ม ยังไม่ยืนยันว่ายังเกิดอยู่หรือแก้ไขแล้ว จึงไม่นับเป็นเหตุ</li>
                   <li>ระยะเวลานับจากที่ระบบนี้เห็นเหตุครั้งแรกจนถึงเวลาที่ปิด</li>
                   <li>อ่านข้อมูลราวทุก 10 นาที ส่วนสำเนาจาก UPenn ทุก 30 นาที เวลาแสดงตามเขตเวลาของเครื่องคุณ</li>
@@ -119,7 +120,7 @@
     <div class="wrap">
       <span>© 2026 xGRNx</span>
       <a href="https://github.com/xGRNx" rel="me noopener">github.com/xGRNx</a>
-      <span>Rev 3.3.1</span>
+      <span>Rev 3.3.2</span>
     </div>
   </footer>
 </body>

@@ -32,7 +32,9 @@
     identified: ['Identified', 'พบสาเหตุแล้ว'],
     monitoring: ['Monitoring', 'แก้แล้ว กำลังเฝ้าดู'],
     update: ['Update', 'มี update'],
-    posted: ['Posted', 'ประกาศแล้ว'],
+    servicedisruption: ['Service disruption', 'บริการหยุดชะงัก'],
+    serviceimpact: ['Service impact', 'บริการได้รับผลกระทบ'],
+    informationalmessage: ['Informational', 'แจ้งเพื่อทราบ'],
     resolved: ['Resolved', 'แก้ไขแล้ว'],
     falsepositive: ['False positive', 'ตรวจแล้วไม่ใช่เหตุจริง']
   };
@@ -98,16 +100,17 @@
   /* Time only for today, day and time otherwise. */
   function sameDay(a, b) { return a.toDateString() === b.toDateString(); }
   function clock(iso) { return new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }); }
-  function day(iso, weekday) {
-    var d = new Date(iso), o = { day: 'numeric', month: 'short' };
-    if (weekday) { o.weekday = 'short'; }
+  function day(iso) {
+    var d = new Date(iso), o = { weekday: 'short', day: 'numeric', month: 'short' };
     return [d.toLocaleDateString('en-GB', o).replace(',', ''), d.toLocaleDateString('th-TH-u-ca-buddhist', o)];
   }
   function when(iso) {
     var t = clock(iso);
     if (sameDay(new Date(iso), new Date(now()))) { return [t, t]; }
-    var d = day(iso);
-    return [d[0] + ' ' + t, d[1] + ' ' + t];
+    var d = new Date(iso), o = { day: 'numeric', month: 'short' };
+    /* An incident that started in another year needs the year more than the time. */
+    if (d.getFullYear() !== new Date(now()).getFullYear()) { o.year = 'numeric'; t = ''; }
+    return [d.toLocaleDateString('en-GB', o) + (t && ' ' + t), d.toLocaleDateString('th-TH-u-ca-buddhist', o) + (t && ' ' + t)];
   }
   function timeTag(iso) {
     var t = el('time'), w = when(iso);
@@ -135,13 +138,13 @@
   /* ---------- What the data says ---------- */
   function split(p) {
     var items = Array.isArray(p.items) ? p.items : [];
-    var out = { open: [], paused: [], notices: [] };
+    var out = { open: [], paused: [], ongoing: [] };
     items.forEach(function (i) {
-      if (p.kind === 'notices') { out.notices.push(i); }
-      else if (norm(i.status) === PAUSED) { out.paused.push(i); }
+      if (norm(i.status) === PAUSED) { out.paused.push(i); }
+      /* Still open, but the provider has not posted for days: shown apart from new incidents. */
+      else if (i.long_running) { out.ongoing.push(i); }
       else { out.open.push(i); }
     });
-    out.posted = out.notices.filter(function (i) { return norm(i.status) !== 'resolved'; });
     out.stale = !p.sources || !p.sources.length || p.sources.some(function (s) {
       return minutesSince(s.checked_at) > (s.stale_after_minutes || FILE_STALE_MIN);
     });
@@ -159,18 +162,17 @@
     return n[0] === n[1] ? (c.textContent = n[0], c) : both(c, n[0], n[1]);
   }
 
-  function light(s, kind) {
+  function light(s) {
     if (s.open.length) { return ['bad', plural(s.open.length, 'incident'), 'มีเหตุ ' + s.open.length]; }
     if (s.stale) { return ['off', 'May be old', 'ข้อมูลอาจเก่า']; }
-    if (s.posted.length) { return ['warn', plural(s.posted.length, 'notice'), 'มีประกาศ ' + s.posted.length]; }
-    if (kind === 'notices') { return s.notices.length ? ['ok', 'Resolved', 'แก้ไขแล้ว'] : ['ok', 'No notices', 'ไม่มีประกาศ']; }
+    if (s.ongoing.length) { return ['warn', s.ongoing.length + ' ongoing', 'เหตุต่อเนื่อง ' + s.ongoing.length]; }
     return ['ok', 'No incidents', 'ไม่พบเหตุ'];
   }
 
   function drawServices(parts) {
     var box = el('ul');
     parts.forEach(function (x) {
-      var st = light(x.s, x.p.kind), li = box.appendChild(el('li', 'svc'));
+      var st = light(x.s), li = box.appendChild(el('li', 'svc'));
       var row = li.appendChild(el('div', 'svc-row'));
       row.appendChild(chip(x.p.id));
       var state = row.appendChild(el('span', 'light light-' + st[0]));
@@ -178,7 +180,7 @@
       both(state.appendChild(el('span')), st[1], st[2]);
       function sub(en, th) { both(li.appendChild(el('p', 'svc-note')), en, th); }
       if (x.p.id === 'ms_consumer') { sub('and consumer services', 'และบริการผู้ใช้ทั่วไป'); }
-      if (x.p.kind === 'notices') { sub('notices from the last 24 hours', 'นับจากประกาศใน 24 ชั่วโมงล่าสุด'); }
+      if (x.s.ongoing.length && st[0] !== 'warn') { sub(x.s.ongoing.length + ' ongoing', 'เหตุต่อเนื่อง ' + x.s.ongoing.length); }
       if (x.s.stale) {
         var a = ago(x.s.checked);
         sub(x.s.checked ? 'Last read ' + a[0] : 'Not read yet', x.s.checked ? 'อ่านได้ล่าสุด ' + a[1] : a[1]);
@@ -216,7 +218,9 @@
   }
   function place(i) {
     var n = nameOf(PROVIDER_OF[i.source] || i.source)[0];
-    return [i.service, i.region].filter(function (v) { return v && v !== n && v !== n + ' suite'; }).join(', ');
+    return [i.service === 'multipleservices' ? 'multiple services' : i.service, i.region].filter(function (v) {
+      return v && v !== n && v !== n + ' suite';
+    }).join(', ');
   }
   function code(i) { return /^[A-Z]{2}\d{5,8}$/.test(i.id || '') ? i.id : ''; }
   function fact(box, en, th, node) {
@@ -227,13 +231,12 @@
   function facts(box, list) { list.forEach(function (v) { if (v) { box.appendChild(el('span', '', v)); } }); }
   function copyNote(box, i) { if (i.source === 'upenn') { fact(box, 'UPenn copy', 'สำเนาจาก UPenn'); } }
 
-  /* An open incident or an AWS notice */
-  function drawBoxes(id, listId, items) {
+  function drawBoxes(id, listId, items, tone) {
     var list = $(listId);
     list.replaceChildren();
     items.forEach(function (i) {
-      var st = statusText(i.status), k = norm(i.status);
-      var li = list.appendChild(el('li', 'box box-' + (i.source !== 'aws' ? 'bad' : k === 'resolved' ? 'ok' : 'warn')));
+      var st = statusText(i.status);
+      var li = list.appendChild(el('li', 'box box-' + tone));
       var top = li.appendChild(el('p', 'box-top'));
       top.appendChild(chip(PROVIDER_OF[i.source] || i.source));
       facts(top, [place(i)]);
@@ -256,7 +259,7 @@
       var d = new Date(i.closed_at);
       if (d.toDateString() !== last) {
         last = d.toDateString();
-        var g = box.appendChild(el('section', 'day')), w = day(i.closed_at, true);
+        var g = box.appendChild(el('section', 'day')), w = day(i.closed_at);
         if (sameDay(d, new Date(now()))) { w = ['Today', 'วันนี้']; }
         both(g.appendChild(el('h3')), w[0], w[1]);
         ul = g.appendChild(el('ul'));
@@ -278,28 +281,28 @@
   }
 
   function drawLists(parts) {
-    var open = [], notices = [];
-    parts.forEach(function (x) { open = open.concat(x.s.open); notices = notices.concat(x.s.notices); });
-    drawBoxes('open', 'open-list', open);
-    drawBoxes('notices', 'notice-list', notices);
+    var open = [], ongoing = [];
+    parts.forEach(function (x) { open = open.concat(x.s.open); ongoing = ongoing.concat(x.s.ongoing); });
+    drawBoxes('open', 'open-list', open, 'bad');
+    drawBoxes('ongoing', 'ongoing-list', ongoing, 'warn');
     drawHistory(data.history || []);
     $('version').textContent = 'cloud-status-watch v' + (data.version || '?');
   }
 
   function drawSummary(parts) {
-    var open = 0, posted = 0, stale = 0, kind, en, th;
-    parts.forEach(function (x) { open += x.s.open.length; posted += x.s.posted.length; stale += x.s.stale ? 1 : 0; });
+    var open = 0, ongoing = 0, stale = 0, kind, en, th;
+    parts.forEach(function (x) { open += x.s.open.length; ongoing += x.s.ongoing.length; stale += x.s.stale ? 1 : 0; });
     var old = minutesSince(data.checked_at) > FILE_STALE_MIN;
     if (old) {
       kind = 'off'; en = 'Data may be out of date'; th = 'ข้อมูลอาจไม่ล่าสุด';
       if (open) { en += ' · last seen: ' + plural(open, 'open incident'); th += ' · ล่าสุดมีเหตุ ' + open + ' รายการ'; }
     } else if (open) {
       kind = 'bad'; en = plural(open, 'open incident'); th = 'มีเหตุ ' + open + ' รายการ';
-      if (posted) { en += ' · ' + plural(posted, 'AWS notice'); th += ' · ประกาศ AWS ' + posted + ' รายการ'; }
-    } else if (posted) {
-      kind = 'warn'; en = plural(posted, 'AWS notice') + ' in the last 24 hours'; th = 'มีประกาศ AWS ใน 24 ชั่วโมง ' + posted + ' รายการ';
+      if (ongoing) { en += ' · ' + ongoing + ' ongoing'; th += ' · เหตุต่อเนื่อง ' + ongoing + ' รายการ'; }
     } else if (stale) {
       kind = 'off'; en = 'Some data may be out of date'; th = 'ข้อมูลบางส่วนอาจไม่ล่าสุด';
+    } else if (ongoing) {
+      kind = 'warn'; en = 'No new incidents · ' + ongoing + ' ongoing'; th = 'ไม่พบเหตุใหม่ · เหตุต่อเนื่อง ' + ongoing + ' รายการ';
     } else {
       kind = 'ok'; en = 'No announced incidents'; th = 'ไม่พบเหตุที่ประกาศ';
     }

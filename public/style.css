@@ -1,4 +1,4 @@
-/* natgrn.com v3.3.1 — style.css
+/* natgrn.com v3.3.2 — style.css
  * Look: dark band with the work on show, and an audit working paper laid over it.
  * Light/Dark via CSS variables.
  * - No saved choice  -> follows prefers-color-scheme
@@ -514,14 +514,13 @@ section .meta { margin: 0; }
 .entry-title { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
 a.entry-title { text-decoration-color: var(--accent); }
 
+section .sub { margin: -0.5rem 0 0.75rem; font-size: 0.95rem; color: var(--muted); }
 .boxes { display: flex; flex-direction: column; gap: 0.75rem; }
 .box { border: 2px solid var(--tone); padding: 1rem 1.25rem; }
 .box-bad { --tone: var(--bad); }
 .box-warn { --tone: var(--planned); }
-.box-ok { --tone: var(--rule-strong); border-width: 1px; }
 section .box-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.7rem; margin: 0; }
 .box-top strong { margin-left: auto; font-weight: 600; color: var(--tone); }
-.box-ok .box-top strong { color: var(--accent); }
 .box h3 { margin: 0.3rem 0 0.2rem; font-size: 1.15rem; line-height: 1.45; }
 
 .day { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0 1rem; padding: 0.7rem 0; border-top: 1px solid var(--rule); }

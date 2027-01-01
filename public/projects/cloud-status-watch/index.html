@@ -64,7 +64,7 @@
       <div class="sheet">
         <dl class="docbar">
           <div class="wide"><dt>Ref</dt><dd>P-02</dd></div>
-          <div><dt>Rev</dt><dd>v0.4.0</dd></div>
+          <div><dt>Rev</dt><dd>v0.4.1</dd></div>
           <div><dt>Date</dt><dd><time datetime="2027-01-01"><span lang="en">1 Jan 2027</span><span lang="th">1 ม.ค. 2570</span></time></dd></div>
           <div><dt>Prepared by</dt><dd>xGRNx</dd></div>
         </dl>
@@ -123,16 +123,14 @@
             <section aria-labelledby="update-h">
               <h2 id="update-h"><span class="num">03</span><span lang="en">Latest update</span><span lang="th">อัปเดตล่าสุด</span></h2>
               <div class="update">
-                <h3>v0.4.0 · <time datetime="2027-01-01"><span lang="en">1 Jan 2027</span><span lang="th">1 ม.ค. 2570</span></time></h3>
+                <h3>v0.4.1 · <time datetime="2027-01-01"><span lang="en">1 Jan 2027</span><span lang="th">1 ม.ค. 2570</span></time></h3>
                 <ul lang="en">
-                  <li>Writes a status summary file, which the new <a href="/status/">status page</a> reads</li>
-                  <li>HTTP 401, 403 and 429 from a source now raise a remark only after 2 failed runs in a row, to cut noise</li>
-                  <li>Every run starts from the latest commit, so a queued run no longer uses outdated state</li>
+                  <li>On the <a href="/status/">status page</a>, AWS incidents now stay open until AWS posts that they are over, instead of disappearing after 24 hours</li>
+                  <li>Incidents without an update for more than 7 days are marked as ongoing</li>
                 </ul>
                 <ul lang="th">
-                  <li>สร้างไฟล์สรุปสถานะ ซึ่ง<a href="/status/">หน้าสถานะ</a>ใหม่นำไปแสดง</li>
-                  <li>HTTP 401, 403 และ 429 จากแหล่งข้อมูลจะแจ้ง remark เมื่อเกิดติดกัน 2 รอบ เพื่อลดข้อความรบกวน</li>
-                  <li>ทุกรอบเริ่มจาก commit ล่าสุด รอบที่รอคิวจึงไม่ใช้ state เก่า</li>
+                  <li>เหตุของ AWS ใน<a href="/status/">หน้าสถานะ</a>จะเปิดค้างไว้จนกว่า AWS จะประกาศปิด แทนการหายไปหลัง 24 ชั่วโมง</li>
+                  <li>เหตุที่ไม่มีอัปเดตเกิน 7 วันจะแสดงเป็นเหตุต่อเนื่อง</li>
                 </ul>
               </div>
             </section>
@@ -162,7 +160,7 @@
     <div class="wrap">
       <span>© 2026 xGRNx</span>
       <a href="https://github.com/xGRNx" rel="me noopener">github.com/xGRNx</a>
-      <span>Rev 3.3.1</span>
+      <span>Rev 3.3.2</span>
     </div>
   </footer>
 </body>
