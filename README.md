@@ -64,6 +64,7 @@ natgrn.com/
 - If a source has not been read for too long, the page turns grey and says so. It never shows old data as "no incidents".
 - The page accepts `schema` 1 only. If cloud-status-watch raises that number, update `public/status.js` first.
 - Microsoft's "investigation suspended" items are listed separately and are not counted as open.
+- Each service has its own label colour (`.chip-*` in `style.css`). Red, green and amber are kept for status, and the indicator lights differ in shape as well as colour.
 
 ## Deploy
 
@@ -77,6 +78,7 @@ Connected to Cloudflare Workers through GitHub: every commit to `main` deploys a
 - v3.1 — Logo described for search engines (alt text, PNG, structured data, sitemap) and link preview image
 - v3.2 — standards-audit-helper (P-05) card and page, new About text
 - v3.3 — Cloud status page (`/status/`) with data from cloud-status-watch, served through the site's own Worker
+- v3.3.1 — Status page laid out again: the answer first, open incidents and history on the left, services with indicator lights on the right
 
 ## License
 

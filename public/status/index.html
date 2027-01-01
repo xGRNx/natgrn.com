@@ -44,76 +44,72 @@
     <div class="band band-top band-plain">
       <div class="wrap">
         <p class="back"><a href="/projects/cloud-status-watch/"><span lang="en">← About cloud-status-watch</span><span lang="th">← เกี่ยวกับ cloud-status-watch</span></a></p>
-        <h1><span lang="en">Cloud status</span><span lang="th">สถานะ cloud</span></h1>
-        <p class="lede" lang="en">Incidents announced by Microsoft, AWS and Claude, on one page.</p>
-        <p class="lede" lang="th">รวมเหตุที่ Microsoft, AWS และ Claude ประกาศไว้ในหน้าเดียว</p>
-        <p class="summary summary-off" id="summary" role="status"><span lang="en">Loading status…</span><span lang="th">กำลังโหลดสถานะ…</span></p>
+        <h1 class="status-name"><span lang="en">Cloud status</span><span lang="th">สถานะ cloud</span></h1>
+        <div class="status-head">
+          <p class="summary summary-off" id="summary" role="status"><span lang="en">Loading status…</span><span lang="th">กำลังโหลดสถานะ…</span></p>
+          <p class="status-checked" id="checked-line" hidden><span lang="en">Last check</span><span lang="th">ตรวจล่าสุด</span> <span id="checked"></span> · <span lang="en">about every 10 min</span><span lang="th">ตรวจทุกราว 10 นาที</span></p>
+        </div>
       </div>
     </div>
 
     <div class="wrap sheet-wrap">
       <div class="sheet">
-        <dl class="docbar">
-          <div class="wide"><dt>Ref</dt><dd>natgrn.com/status</dd></div>
-          <div><dt><span lang="en">Last check</span><span lang="th">ตรวจล่าสุด</span></dt><dd id="checked">–</dd></div>
-          <div class="wide"><dt><span lang="en">Data from</span><span lang="th">ข้อมูลจาก</span></dt><dd><a href="https://github.com/xGRNx/cloud-status-watch" rel="noopener" id="version">cloud-status-watch</a></dd></div>
-        </dl>
-        <div class="sheet-body">
-
-          <noscript><p class="note"><span lang="en">This page needs JavaScript to load the status. You can use the official pages listed below instead.</span><span lang="th">หน้านี้ต้องใช้ JavaScript เพื่อโหลดสถานะ ถ้าเปิดไม่ได้ ดูจากหน้าทางการด้านล่างแทนได้</span></p></noscript>
-          <p class="note" id="load-error" hidden><span lang="en">The latest status could not be loaded. This page will try again by itself. Please check the official pages listed below.</span><span lang="th">โหลดสถานะล่าสุดไม่ได้ หน้านี้จะลองใหม่เอง ระหว่างนี้ดูจากหน้าทางการด้านล่างได้</span></p>
-
-          <div class="live" id="live" hidden>
-            <section aria-labelledby="services-h">
-              <h2 id="services-h"><span class="num">01</span><span lang="en">Services</span><span lang="th">บริการ</span></h2>
-              <ul class="svcs" id="cards"></ul>
-              <details class="paused" id="paused" hidden>
-                <summary><span lang="en">Investigation suspended</span><span lang="th">พักการตรวจสอบ</span> <span id="paused-count"></span></summary>
-                <p lang="en">Microsoft is waiting for more information before it can continue. These are not confirmed as active or as fixed, so they are not counted as open incidents.</p>
-                <p lang="th">Microsoft รอข้อมูลเพิ่มก่อนจะตรวจสอบต่อ จึงยังไม่ยืนยันว่ายังเกิดอยู่หรือแก้ไขแล้ว และหน้านี้ไม่นับเป็นเหตุที่เปิดอยู่</p>
-                <ul class="entries" id="paused-list"></ul>
-              </details>
+        <div class="status-cols">
+          <div class="status-now">
+            <noscript><p class="note"><span lang="en">This page needs JavaScript to load the status. You can use the official pages listed here instead.</span><span lang="th">หน้านี้ต้องใช้ JavaScript เพื่อโหลดสถานะ ถ้าเปิดไม่ได้ ดูจากหน้าทางการที่ลิงก์ไว้ในหน้านี้แทนได้</span></p></noscript>
+            <p class="note" id="load-error" hidden><span lang="en">The latest status could not be loaded. This page will try again by itself. Please check the official pages listed here.</span><span lang="th">โหลดสถานะล่าสุดไม่ได้ หน้านี้จะลองใหม่เอง ระหว่างนี้ดูจากหน้าทางการที่ลิงก์ไว้ได้</span></p>
+            <section aria-labelledby="open-h" id="open" hidden>
+              <h2 id="open-h"><span lang="en">Open now</span><span lang="th">ยังเปิดอยู่</span></h2>
+              <ul class="boxes" id="open-list"></ul>
             </section>
-
-            <section aria-labelledby="open-h">
-              <h2 id="open-h"><span class="num">02</span><span lang="en">Open incidents</span><span lang="th">เหตุที่ยังเปิดอยู่</span></h2>
-              <p id="open-none" hidden><span lang="en">No announced incidents are open.</span><span lang="th">ไม่มีเหตุที่ประกาศและยังเปิดอยู่</span></p>
-              <p id="open-unknown" hidden><span lang="en">None in the data we have, but some of it may be out of date.</span><span lang="th">ไม่พบในข้อมูลที่มี แต่ข้อมูลบางส่วนอาจไม่ล่าสุด</span></p>
-              <ul class="entries" id="open-list" hidden></ul>
-              <div id="notices" hidden>
-                <h3 class="sub"><span lang="en">AWS notices, last 24 hours</span><span lang="th">ประกาศของ AWS ใน 24 ชั่วโมงล่าสุด</span></h3>
-                <ul class="entries" id="notice-list"></ul>
-              </div>
-            </section>
-
-            <section aria-labelledby="history-h">
-              <h2 id="history-h"><span class="num">03</span><span lang="en">Closed in the last 7 days</span><span lang="th">ปิดแล้วใน 7 วันล่าสุด</span></h2>
-              <p id="history-none" hidden><span lang="en">None.</span><span lang="th">ไม่มี</span></p>
-              <ul class="entries" id="history-list" hidden></ul>
+            <section aria-labelledby="notices-h" id="notices" hidden>
+              <h2 id="notices-h"><span lang="en">AWS notices, last 24 hours</span><span lang="th">ประกาศของ AWS ใน 24 ชั่วโมงล่าสุด</span></h2>
+              <ul class="boxes" id="notice-list"></ul>
             </section>
           </div>
 
-          <section aria-labelledby="about-h">
-            <h2 id="about-h"><span class="num">04</span><span lang="en">Before you rely on this page</span><span lang="th">ก่อนนำข้อมูลไปใช้</span></h2>
-            <ul lang="en">
-              <li>This is a personal project, not an official status page. It is not affiliated with or endorsed by Microsoft, Amazon Web Services or Anthropic.</li>
-              <li>“No announced incidents” does not mean everything works. Problems limited to some organizations or regions may never be announced publicly.</li>
-              <li>Microsoft 365 incidents marked “third-party copy” come from a page published by the University of Pennsylvania (UPenn). They show what its tenant sees, which may differ from yours.</li>
-              <li>The AWS feed does not say which incidents are still open, so this page lists notices from the last 24 hours instead.</li>
-              <li>Data is read about every 10 minutes, and every 30 minutes for the third-party copy. Times are in your device's time zone.</li>
-              <li>Incident titles belong to each provider and are shown as published.</li>
-            </ul>
-            <ul lang="th">
-              <li>เป็นโปรเจกต์ส่วนตัว ไม่ใช่หน้าสถานะทางการ ไม่เกี่ยวข้องและไม่ได้รับการรับรองจาก Microsoft, Amazon Web Services หรือ Anthropic</li>
-              <li>“ไม่พบเหตุที่ประกาศ” ไม่ได้แปลว่าทุกอย่างทำงานปกติ ปัญหาที่กระทบเฉพาะบางองค์กรหรือบาง region อาจไม่ถูกประกาศต่อสาธารณะเลย</li>
-              <li>เหตุของ Microsoft 365 ที่ระบุว่า “สำเนาจากบุคคลที่สาม” มาจากหน้าที่ University of Pennsylvania (UPenn) เผยแพร่ เป็นมุมมองของ tenant เขา อาจไม่ตรงกับของคุณ</li>
-              <li>feed ของ AWS ไม่บอกว่าเหตุใดยังเปิดอยู่ หน้านี้จึงแสดงประกาศใน 24 ชั่วโมงล่าสุดแทน</li>
-              <li>อ่านข้อมูลราวทุก 10 นาที ส่วนสำเนาจากบุคคลที่สามทุก 30 นาที เวลาแสดงตามเขตเวลาของเครื่องคุณ</li>
-              <li>หัวข้อของเหตุเป็นของผู้ให้บริการแต่ละราย แสดงตามที่ประกาศ</li>
-            </ul>
-            <p class="links"><span lang="en">Official pages:</span><span lang="th">หน้าทางการ:</span> <a href="https://status.cloud.microsoft/" rel="noopener">Microsoft 365</a> <a href="https://azure.status.microsoft/en-us/status/" rel="noopener">Azure</a> <a href="https://health.aws.amazon.com/health/status" rel="noopener">AWS</a> <a href="https://status.claude.com/" rel="noopener">Claude</a></p>
-          </section>
+          <div class="status-side">
+            <section aria-labelledby="services-h" id="services" hidden>
+              <h2 id="services-h"><span lang="en">Services</span><span lang="th">บริการที่เฝ้าดู</span></h2>
+              <ul class="svcs" id="cards"></ul>
+            </section>
+            <section class="status-about" aria-labelledby="about-h">
+              <h2 class="visually-hidden" id="about-h"><span lang="en">About this page</span><span lang="th">เกี่ยวกับหน้านี้</span></h2>
+              <p lang="en">This is a personal project, not an official status page. “No incidents” means none have been announced. It does not mean everything works.</p>
+              <p lang="th">หน้านี้เป็นโปรเจกต์ส่วนตัว ไม่ใช่หน้าสถานะทางการ “ไม่พบเหตุ” หมายถึงไม่มีประกาศ ไม่ได้แปลว่าทุกอย่างทำงานปกติ</p>
+              <p class="links"><span lang="en">Official pages:</span><span lang="th">หน้าทางการ:</span> <a href="https://status.cloud.microsoft/" rel="noopener">Microsoft 365</a> <a href="https://azure.status.microsoft/en-us/status/" rel="noopener">Azure</a> <a href="https://health.aws.amazon.com/health/status" rel="noopener">AWS</a> <a href="https://status.claude.com/" rel="noopener">Claude</a></p>
+              <details class="fold">
+                <summary><span lang="en">Sources and limits</span><span lang="th">ที่มาของข้อมูลและข้อจำกัด</span></summary>
+                <ul lang="en">
+                  <li>Not affiliated with or endorsed by Microsoft, Amazon Web Services or Anthropic.</li>
+                  <li>Problems limited to some organizations or regions may never be announced publicly.</li>
+                  <li>“UPenn copy” marks Microsoft 365 incidents taken from a page published by the University of Pennsylvania, a third party. It shows what its tenant sees, which may differ from yours.</li>
+                  <li>The AWS feed does not say which incidents are still open, so this page shows notices from the last 24 hours.</li>
+                  <li>“Investigation suspended” means Microsoft is waiting for more information. These are not confirmed as active or as fixed, so they are not counted.</li>
+                  <li>Durations run from when this project first saw an incident until it closed.</li>
+                  <li>Data is read about every 10 minutes, and every 30 minutes for the UPenn copy. Times are in your device's time zone.</li>
+                  <li>Incident titles belong to each provider and are shown as published.</li>
+                </ul>
+                <ul lang="th">
+                  <li>ไม่เกี่ยวข้องและไม่ได้รับการรับรองจาก Microsoft, Amazon Web Services หรือ Anthropic</li>
+                  <li>ปัญหาที่กระทบเฉพาะบางองค์กรหรือบาง region อาจไม่ถูกประกาศต่อสาธารณะเลย</li>
+                  <li>“สำเนาจาก UPenn” คือเหตุของ Microsoft 365 จากหน้าที่ University of Pennsylvania ซึ่งเป็นบุคคลที่สามเผยแพร่ เป็นมุมมองของ tenant เขา อาจไม่ตรงกับของคุณ</li>
+                  <li>feed ของ AWS ไม่บอกว่าเหตุใดยังเปิดอยู่ จึงแสดงประกาศใน 24 ชั่วโมงล่าสุดแทน</li>
+                  <li>“พักการตรวจสอบ” คือ Microsoft รอข้อมูลเพิ่ม ยังไม่ยืนยันว่ายังเกิดอยู่หรือแก้ไขแล้ว จึงไม่นับเป็นเหตุ</li>
+                  <li>ระยะเวลานับจากที่ระบบนี้เห็นเหตุครั้งแรกจนถึงเวลาที่ปิด</li>
+                  <li>อ่านข้อมูลราวทุก 10 นาที ส่วนสำเนาจาก UPenn ทุก 30 นาที เวลาแสดงตามเขตเวลาของเครื่องคุณ</li>
+                  <li>หัวข้อของเหตุเป็นของผู้ให้บริการแต่ละราย แสดงตามที่ประกาศ</li>
+                </ul>
+              </details>
+              <p><span lang="en">Data from</span><span lang="th">ข้อมูลจาก</span> <a href="https://github.com/xGRNx/cloud-status-watch" rel="noopener" id="version">cloud-status-watch</a></p>
+            </section>
+          </div>
 
+          <section class="status-past" aria-labelledby="history-h" id="history" hidden>
+            <h2 id="history-h"><span lang="en">Closed in the last 7 days</span><span lang="th">ปิดแล้วใน 7 วันล่าสุด</span></h2>
+            <p id="history-none" hidden><span lang="en">None.</span><span lang="th">ไม่มี</span></p>
+            <div id="history-list"></div>
+          </section>
         </div>
       </div>
     </div>
@@ -123,7 +119,7 @@
     <div class="wrap">
       <span>© 2026 xGRNx</span>
       <a href="https://github.com/xGRNx" rel="me noopener">github.com/xGRNx</a>
-      <span>Rev 3.3</span>
+      <span>Rev 3.3.1</span>
     </div>
   </footer>
 </body>

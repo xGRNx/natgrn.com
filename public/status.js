@@ -14,7 +14,7 @@
 
   var NAMES = {
     ms365: ['Microsoft 365', 'Microsoft 365'],
-    ms_consumer: ['Outlook.com & consumer services', 'Outlook.com และบริการผู้ใช้ทั่วไป'],
+    ms_consumer: ['Outlook.com', 'Outlook.com'],
     azure: ['Azure', 'Azure'],
     aws: ['AWS', 'AWS'],
     claude: ['Claude', 'Claude']
@@ -95,10 +95,19 @@
     return [Math.floor(m / 1440) + ' days ago', Math.floor(m / 1440) + ' วันที่แล้ว'];
   }
   function valid(iso) { return !isNaN(Date.parse(iso || '')); }
+  /* Time only for today, day and time otherwise. */
+  function sameDay(a, b) { return a.toDateString() === b.toDateString(); }
+  function clock(iso) { return new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }); }
+  function day(iso, weekday) {
+    var d = new Date(iso), o = { day: 'numeric', month: 'short' };
+    if (weekday) { o.weekday = 'short'; }
+    return [d.toLocaleDateString('en-GB', o).replace(',', ''), d.toLocaleDateString('th-TH-u-ca-buddhist', o)];
+  }
   function when(iso) {
-    var d = new Date(iso);
-    var o = { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' };
-    return [d.toLocaleString('en-GB', o), d.toLocaleString('th-TH-u-ca-buddhist', o)];
+    var t = clock(iso);
+    if (sameDay(new Date(iso), new Date(now()))) { return [t, t]; }
+    var d = day(iso);
+    return [d[0] + ' ' + t, d[1] + ' ' + t];
   }
   function timeTag(iso) {
     var t = el('time'), w = when(iso);
@@ -144,93 +153,136 @@
   }
 
   /* ---------- Drawing ---------- */
-  function cardState(s) {
-    if (s.open.length) { return ['bad', plural(s.open.length, 'open incident'), 'มีเหตุ ' + s.open.length + ' รายการ']; }
-    if (s.stale) { return ['off', 'Data may be out of date', 'ข้อมูลอาจไม่ล่าสุด']; }
-    if (s.posted.length) { return ['warn', plural(s.posted.length, 'notice') + ' in 24 h', 'มีประกาศใน 24 ชม. ' + s.posted.length + ' รายการ']; }
-    if (s.notices.length) { return ['ok', 'Recent notices resolved', 'ประกาศล่าสุดแก้ไขแล้ว']; }
-    return ['ok', 'No announced incidents', 'ไม่พบเหตุที่ประกาศ'];
+  /* One colour per service, used on its label only. Red, green and amber are kept for status. */
+  function chip(id) {
+    var n = nameOf(id), c = el('span', 'chip' + (NAMES[id] ? ' chip-' + id : ''));
+    return n[0] === n[1] ? (c.textContent = n[0], c) : both(c, n[0], n[1]);
   }
 
-  function drawCards(parts) {
+  function light(s, kind) {
+    if (s.open.length) { return ['bad', plural(s.open.length, 'incident'), 'มีเหตุ ' + s.open.length]; }
+    if (s.stale) { return ['off', 'May be old', 'ข้อมูลอาจเก่า']; }
+    if (s.posted.length) { return ['warn', plural(s.posted.length, 'notice'), 'มีประกาศ ' + s.posted.length]; }
+    if (kind === 'notices') { return s.notices.length ? ['ok', 'Resolved', 'แก้ไขแล้ว'] : ['ok', 'No notices', 'ไม่มีประกาศ']; }
+    return ['ok', 'No incidents', 'ไม่พบเหตุ'];
+  }
+
+  function drawServices(parts) {
     var box = el('ul');
     parts.forEach(function (x) {
-      var st = cardState(x.s), n = nameOf(x.p.id), a = ago(x.s.checked);
-      var li = el('li', 'svc svc-' + st[0]);
-      both(li.appendChild(el('h3')), n[0], n[1]);
-      var line = li.appendChild(el('p', 'svc-state'));
-      line.appendChild(icon(st[0]));
-      both(line, st[1], st[2]);
-      if (x.s.stale && st[0] !== 'off') {
-        both(li.appendChild(el('p', 'svc-note')), 'Data may be out of date', 'ข้อมูลอาจไม่ล่าสุด');
+      var st = light(x.s, x.p.kind), li = box.appendChild(el('li', 'svc'));
+      var row = li.appendChild(el('div', 'svc-row'));
+      row.appendChild(chip(x.p.id));
+      var state = row.appendChild(el('span', 'light light-' + st[0]));
+      state.appendChild(el('span', 'dot')).setAttribute('aria-hidden', 'true');
+      both(state.appendChild(el('span')), st[1], st[2]);
+      function sub(en, th) { both(li.appendChild(el('p', 'svc-note')), en, th); }
+      if (x.p.id === 'ms_consumer') { sub('and consumer services', 'และบริการผู้ใช้ทั่วไป'); }
+      if (x.p.kind === 'notices') { sub('notices from the last 24 hours', 'นับจากประกาศใน 24 ชั่วโมงล่าสุด'); }
+      if (x.s.stale) {
+        var a = ago(x.s.checked);
+        sub(x.s.checked ? 'Last read ' + a[0] : 'Not read yet', x.s.checked ? 'อ่านได้ล่าสุด ' + a[1] : a[1]);
       }
       if (x.s.paused.length) {
-        both(li.appendChild(el('p', 'svc-note')), x.s.paused.length + ' paused', 'พักการตรวจสอบ ' + x.s.paused.length + ' รายการ');
+        var d = li.appendChild(el('details', 'fold'));
+        d.id = 'paused-' + x.p.id;
+        both(d.appendChild(el('summary')), 'Investigation suspended: ' + x.s.paused.length, 'พักการตรวจสอบ ' + x.s.paused.length + ' รายการ');
+        var ul = d.appendChild(el('ul'));
+        x.s.paused.forEach(function (i) {
+          var item = ul.appendChild(el('li'));
+          item.appendChild(title(i));
+          var m = item.appendChild(el('p', 'meta'));
+          facts(m, [place(i), code(i)]);
+          if (valid(i.updated_at)) { fact(m, 'updated ', 'อัปเดต ', timeTag(i.updated_at)); }
+        });
       }
-      both(li.appendChild(el('p', 'svc-time')), x.s.checked ? 'Read ' + a[0] : 'Not read yet', x.s.checked ? 'อ่านเมื่อ ' + a[1] : a[1]);
-      box.appendChild(li);
     });
-    if (box.innerHTML !== lastCards) {
-      lastCards = box.innerHTML;
-      $('cards').replaceChildren.apply($('cards'), Array.prototype.slice.call(box.childNodes));
-    }
+    if (box.innerHTML === lastCards) { return; }
+    lastCards = box.innerHTML;
+    /* Keep an opened list open, and the keyboard focus in place, when the rows are redrawn. */
+    var old = $('cards'), focus = document.activeElement && document.activeElement.parentNode;
+    var focusId = focus && focus.tagName === 'DETAILS' && old.contains(focus) ? focus.id : '';
+    box.querySelectorAll('details').forEach(function (d) { d.open = !!($(d.id) && $(d.id).open); });
+    old.replaceChildren.apply(old, Array.prototype.slice.call(box.childNodes));
+    if (focusId && $(focusId)) { $(focusId).firstChild.focus(); }
   }
 
-  function entry(i, closed) {
-    var li = el('li', 'entry'), n = nameOf(PROVIDER_OF[i.source] || i.source), st = statusText(i.status);
-    var top = li.appendChild(el('p', 'entry-top'));
-    both(top, n[0], n[1]);
-    var place = [i.service, i.region].filter(function (v) { return v && v !== n[0]; }).join(' · ');
-    if (place) { top.appendChild(el('span', '', place)); }
-    if (/^[A-Z]{2}\d{5,8}$/.test(i.id || '')) { top.appendChild(el('span', '', i.id)); }
-
-    var h = li.appendChild(el('h3')), url = safeUrl(i.url);
-    var target = url ? h.appendChild(el('a')) : h;
-    if (url) { target.href = url; target.rel = 'noopener'; }
-    if (i.title) { var t = el('bdi', '', i.title); target.appendChild(t); }
-    else { both(target, 'No title given by the source', 'ต้นทางไม่ได้ระบุหัวข้อ'); }
-
-    var meta = li.appendChild(el('p', 'entry-meta'));
-    function fact(en, th, node) {
-      var s = meta.appendChild(el('span'));
-      both(s, en, th);
-      if (node) { s.appendChild(node); }
-    }
-    if (closed) {
-      if (valid(i.closed_at)) { fact('Closed ', 'ปิดเมื่อ ', timeTag(i.closed_at)); }
-      var d = i.first_seen_at && span(i.first_seen_at, i.closed_at);
-      if (d) { fact('Seen for ' + d[0], 'เห็นเหตุนาน ' + d[1]); }
-      if (norm(i.status) === 'falsepositive') { fact(st[0], st[1]); }
-    } else {
-      if (i.status) { fact(st[0], st[1]); }
-      if (valid(i.started_at)) { fact('Started ', 'เริ่ม ', timeTag(i.started_at)); }
-      if (valid(i.updated_at)) { fact('Updated ', 'อัปเดต ', timeTag(i.updated_at)); }
-    }
-    if (i.source === 'upenn') { fact('Third-party copy (UPenn)', 'สำเนาจากบุคคลที่สาม (UPenn)'); }
-    return li;
+  function title(i) {
+    var url = safeUrl(i.url), t = el(url ? 'a' : 'span', 'entry-title');
+    if (url) { t.href = url; t.rel = 'noopener'; }
+    if (i.title) { t.appendChild(el('bdi', '', i.title)); }
+    else { both(t, 'No title given by the source', 'ต้นทางไม่ได้ระบุหัวข้อ'); }
+    return t;
   }
-  function fill(id, items, closed) {
-    var box = $(id);
+  function place(i) {
+    var n = nameOf(PROVIDER_OF[i.source] || i.source)[0];
+    return [i.service, i.region].filter(function (v) { return v && v !== n && v !== n + ' suite'; }).join(', ');
+  }
+  function code(i) { return /^[A-Z]{2}\d{5,8}$/.test(i.id || '') ? i.id : ''; }
+  function fact(box, en, th, node) {
+    var s = box.appendChild(el('span'));
+    both(s, en, th);
+    if (node) { s.appendChild(node); }
+  }
+  function facts(box, list) { list.forEach(function (v) { if (v) { box.appendChild(el('span', '', v)); } }); }
+  function copyNote(box, i) { if (i.source === 'upenn') { fact(box, 'UPenn copy', 'สำเนาจาก UPenn'); } }
+
+  /* An open incident or an AWS notice */
+  function drawBoxes(id, listId, items) {
+    var list = $(listId);
+    list.replaceChildren();
+    items.forEach(function (i) {
+      var st = statusText(i.status), k = norm(i.status);
+      var li = list.appendChild(el('li', 'box box-' + (i.source !== 'aws' ? 'bad' : k === 'resolved' ? 'ok' : 'warn')));
+      var top = li.appendChild(el('p', 'box-top'));
+      top.appendChild(chip(PROVIDER_OF[i.source] || i.source));
+      facts(top, [place(i)]);
+      if (i.status) { both(top.appendChild(el('strong')), st[0], st[1]); }
+      li.appendChild(el('h3')).appendChild(title(i));
+      var m = li.appendChild(el('p', 'meta'));
+      if (valid(i.started_at)) { fact(m, 'started ', 'เริ่ม ', timeTag(i.started_at)); }
+      if (valid(i.updated_at)) { fact(m, 'updated ', 'อัปเดต ', timeTag(i.updated_at)); }
+      facts(m, [code(i)]);
+      copyNote(m, i);
+    });
+    $(id).hidden = !items.length;
+  }
+
+  function drawHistory(items) {
+    var box = $('history-list'), last = '', ul;
     box.replaceChildren();
-    items.forEach(function (i) { box.appendChild(entry(i, closed)); });
-    box.hidden = !items.length;
+    items.forEach(function (i) {
+      if (!valid(i.closed_at)) { return; }
+      var d = new Date(i.closed_at);
+      if (d.toDateString() !== last) {
+        last = d.toDateString();
+        var g = box.appendChild(el('section', 'day')), w = day(i.closed_at, true);
+        if (sameDay(d, new Date(now()))) { w = ['Today', 'วันนี้']; }
+        both(g.appendChild(el('h3')), w[0], w[1]);
+        ul = g.appendChild(el('ul'));
+      }
+      var li = ul.appendChild(el('li'));
+      var t = li.appendChild(el('time', 'day-time', clock(i.closed_at)));
+      t.setAttribute('datetime', i.closed_at);
+      var body = li.appendChild(el('div')), m = body.appendChild(el('p', 'meta'));
+      m.appendChild(chip(PROVIDER_OF[i.source] || i.source));
+      facts(m, [place(i)]);
+      var n = i.first_seen_at && span(i.first_seen_at, i.closed_at);
+      if (n) { fact(m, n[0], 'นาน ' + n[1]); }
+      if (norm(i.status) === 'falsepositive') { fact(m, STATUS.falsepositive[0], STATUS.falsepositive[1]); }
+      facts(m, [code(i)]);
+      copyNote(m, i);
+      body.appendChild(title(i));
+    });
+    $('history-none').hidden = !!box.childNodes.length;
   }
 
   function drawLists(parts) {
-    var open = [], paused = [], notices = [];
-    parts.forEach(function (x) {
-      open = open.concat(x.s.open);
-      paused = paused.concat(x.s.paused);
-      notices = notices.concat(x.s.notices);
-    });
-    fill('open-list', open);
-    fill('paused-list', paused);
-    fill('notice-list', notices);
-    fill('history-list', data.history || [], true);
-    $('paused').hidden = !paused.length;
-    $('paused-count').textContent = '(' + paused.length + ')';
-    $('notices').hidden = !notices.length;
-    $('history-none').hidden = !!(data.history || []).length;
+    var open = [], notices = [];
+    parts.forEach(function (x) { open = open.concat(x.s.open); notices = notices.concat(x.s.notices); });
+    drawBoxes('open', 'open-list', open);
+    drawBoxes('notices', 'notice-list', notices);
+    drawHistory(data.history || []);
     $('version').textContent = 'cloud-status-watch v' + (data.version || '?');
   }
 
@@ -255,9 +307,7 @@
     var a = ago(data.checked_at), c = $('checked');
     c.replaceChildren();
     both(c, a[0], a[1]);
-    /* Do not say "none" when we cannot know. */
-    $('open-none').hidden = !!open || old || stale > 0;
-    $('open-unknown').hidden = !!open || !(old || stale > 0);
+    $('checked-line').hidden = false;
   }
 
   /* Only touch the live region when the message changes, so screen readers are not interrupted. */
@@ -278,9 +328,10 @@
     }
     var parts = data.providers.map(function (p) { return { p: p, s: split(p) }; });
     drawSummary(parts);
-    drawCards(parts);
+    drawServices(parts);
     if (listsToo) { drawLists(parts); }
-    $('live').hidden = false;
+    $('services').hidden = false;
+    $('history').hidden = false;
   }
 
   /* ---------- Loading ---------- */
