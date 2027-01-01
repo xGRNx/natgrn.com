@@ -268,7 +268,7 @@
       m.appendChild(chip(PROVIDER_OF[i.source] || i.source));
       facts(m, [place(i)]);
       var n = i.first_seen_at && span(i.first_seen_at, i.closed_at);
-      if (n) { fact(m, n[0], 'นาน ' + n[1]); }
+      if (n) { fact(m, 'detected to closed: ' + n[0], 'พบเหตุ–ปิดเหตุ ' + n[1]); }
       if (norm(i.status) === 'falsepositive') { fact(m, STATUS.falsepositive[0], STATUS.falsepositive[1]); }
       facts(m, [code(i)]);
       copyNote(m, i);
